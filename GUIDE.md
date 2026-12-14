@@ -1,5 +1,7 @@
 # 星汐简历制作器使用指南
 
+[在线体验](https://univerfv.github.io/astratide-resume/) · [GitHub Issues](https://github.com/UniverFV/astratide-resume/issues) · [Releases](https://github.com/UniverFV/astratide-resume/releases)
+
 ## 第一次使用
 
 Windows 便携版请右键 ZIP，选择「全部解压」。打开解压后的文件夹，双击 Astratide.exe。保留启动窗口。若浏览器没有自动打开，访问 http://127.0.0.1:48151/ 。提示端口占用时先确认自己已启动的实例，关闭旧窗口再试。不要替换为其他端口。

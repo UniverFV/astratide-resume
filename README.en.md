@@ -1,5 +1,7 @@
 ![Astratide Resume](public/brand/banner.svg)
 
+[Open the app](https://univerfv.github.io/astratide-resume/) · [GitHub Issues](https://github.com/UniverFV/astratide-resume/issues) · [Releases](https://github.com/UniverFV/astratide-resume/releases)
+
 # Astratide Resume · 星汐简历制作器
 
 [中文](README.md) · [User guide in Chinese](GUIDE.md) · [Contributing](CONTRIBUTING.md)
