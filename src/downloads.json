@@ -5,15 +5,15 @@
   "all": "https://github.com/UniverFV/astratide-resume/releases",
   "win": {
     "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-windows-x64.zip",
-    "size": "见发布页"
+    "size": "5.86 MiB"
   },
   "src": {
     "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-source.zip",
-    "size": "见发布页"
+    "size": "3.68 MiB"
   },
   "web": {
     "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-web.zip",
-    "size": "见发布页"
+    "size": "2.39 MiB"
   },
   "sha": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/SHA256SUMS.txt"
 }
