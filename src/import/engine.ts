@@ -90,16 +90,22 @@ export async function parseFile(
       !/\/(?:JavaScript|JS|Launch|EmbeddedFile|RichMedia|XFA)\b/.test(raw),
       "已阻止脚本、启动动作或嵌入附件",
     );
-    progress("正在初始化 PDF 阅读器");
+    progress("加载识别组件 · PDF 阅读器");
     const { pdf } = await import("./pdf.js");
     signal.throwIfAborted();
-    input = await pdf(bytes, images, signal, progress);
+    progress("解析原始文档 · PDF");
+    input = await pdf(bytes, images, signal, (msg: string) =>
+      progress("解析原始文档 · " + msg),
+    );
   } else {
     check(magic.startsWith("PK\x03\x04"), "请选择未加密的 DOCX 文件");
-    progress("正在检查压缩目录及解压预算");
+    progress("解析原始文档 · 检查压缩目录及解压预算");
     const parts = await unzip(bytes, signal);
-    progress("正在读取 Word 段落、样式和表格");
-    input = await (await import("./word.js")).word(parts, signal);
+    progress("加载识别组件 · Word 阅读器");
+    const { word } = await import("./word.js");
+    signal.throwIfAborted();
+    progress("解析原始文档 · 段落、样式和表格");
+    input = await word(parts, signal);
   }
   signal.throwIfAborted();
   check(input.elements.length <= l.parts, "文档元素过多，请拆分后导入");
@@ -119,10 +125,13 @@ export async function parseFile(
     })),
   }) as Source;
   const parsed = performance.now();
-  progress("分析栏目、标题和日期关系");
+  progress("分析布局与内容 · 栏目、标题和日期");
   await new Promise((r) => setTimeout(r, 10));
   signal.throwIfAborted();
   const model = await analyze(ir, signal);
+  progress("重建可编辑简历");
+  await new Promise<void>((resolve) => setTimeout(resolve, 24));
+  signal.throwIfAborted();
   const t = model.template,
     s = t.style;
   t.background = Array.from(t.background, (x) => x ?? null);
@@ -156,7 +165,21 @@ export async function parseFile(
     .map((i: Row) => [i.text, i.date].filter(Boolean).join(" "))
     .join("");
   let unclassifiedId: string | undefined;
-  if (head.items.length > 1) {
+  const compactHeader =
+    ir.format === "pdf" &&
+    s.align === "center" &&
+    head.items.length > 1 &&
+    head.items.length <= 4 &&
+    head.items.every((item: Row) => !item.date && item.text.length <= 75) &&
+    /@|1[3-9]\d{9}/.test(p.doc.profile.contact);
+  if (compactHeader) {
+    p.doc.profile.contact = head.items.map((x: Row) => x.text).join("\n");
+    p.doc.profile.lines = [
+      { key: "name", align: "center" },
+      { key: "role", hidden: true },
+      { key: "contact", align: "center" },
+    ];
+  } else if (head.items.length > 1) {
     const extra = section(
       "custom",
       "待归类内容",
@@ -180,11 +203,47 @@ export async function parseFile(
   if (cn.includes(s.font)) r.style.cn = s.font;
   if (en.includes(s.font)) r.style.en = s.font;
   r.style.align = s.align;
+  if (ir.format === "pdf") {
+    const slots = t.slots.slice(1);
+    if (
+      s.align === "center" &&
+      slots.some(
+        (slot: { style: { align?: string } }) => slot.style.align === "left",
+      )
+    ) {
+      r.style.header = "center";
+      r.style.align = "left";
+    }
+    // Estimate inter-item spacing from repeated bullet baselines, excluding
+    // continuations, page transitions and column changes.
+    const gaps: number[] = [];
+    rows.forEach((row, i) => {
+      const prev = rows[i - 1];
+      if (
+        row.role === "bullet" &&
+        prev?.role === "bullet" &&
+        prev.track === row.track &&
+        prev.page === row.page
+      ) {
+        const pitch = row.baseline - (prev.lastBaseline ?? prev.baseline);
+        if (pitch >= s.size && pitch <= s.size * 2)
+          gaps.push(pitch - s.size * s.line);
+      }
+    });
+    if (gaps.length >= 2)
+      r.style.entryGap = clamp(
+        gaps.sort((a, b) => a - b)[Math.floor(gaps.length / 2)],
+        1,
+        6,
+      );
+  }
 
   for (const [j, src] of model.document.sections.slice(1).entries()) {
-    const a = p.doc.sections[j + Number(head.items.length > 1)];
+    const a =
+      p.doc.sections[j + Number(!compactHeader && head.items.length > 1)];
     const st = t.slots[j + 1].style;
     if (st.inset) bind(p, a.id, { pad: clamp(st.inset, 0, 16) });
+    const datedList = src.items.filter((i: Row) => i.date).length > 1;
     for (const [k, item] of src.items.entries()) {
       const row = rows[Number(item.id.slice(1))];
       const body = a.items[k]?.fields.find((x) => x.role === "rich");
@@ -208,6 +267,13 @@ export async function parseFile(
             .join("") +
           "</p>";
       }
+      if (datedList && item.date && body?.value === "<p></p>") {
+        a.items[k].fields = a.items[k].fields.filter((f) => f !== body);
+      }
+      if (body && item.role === "bullet" && !/^[•●▪◦]/.test(item.text))
+        body.value = body.value
+          .replace(/^<p>/, "<ul><li><p>")
+          .replace(/<\/p>$/, "</p></li></ul>");
     }
   }
   classifyImages(p, ir);

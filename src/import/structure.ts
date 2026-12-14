@@ -9,8 +9,12 @@ const median = (a: number[]) =>
   a.filter(Number.isFinite).sort((x, y) => x - y)[
     Math.floor(a.filter(Number.isFinite).length / 2)
   ];
-const date =
-  /^(?:\d{4}(?:[./年-]\d{1,2}月?)?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+\d{4})(?:\s*(?:至|[—–~\-]|to)\s*(?:今|至今|present|current|now|(?:[a-z]+\s+)?\d{4}(?:[./年-]\d{1,2}月?)?))?$/i;
+const month = String.raw`(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?`;
+const stamp = String.raw`(?:\d{4}(?:[./-]\d{1,2}(?:[./-]\d{1,2})?|年(?:\d{1,2}月(?:\d{1,2}日?)?)?)?|(?:\d{1,2}\s+)?${month}\s+(?:\d{1,2},?\s+)?\d{4})`;
+export const date = new RegExp(
+  String.raw`^${stamp}(?:\s*(?:至今|(?:至|到|[—–~～-]|to)\s*(?:今|至今|present|current|now|${stamp})))?$`,
+  "i",
+);
 const label =
   /^(?:[\s◆●■·]+)?(?:教育|学历|技能|科研|研究|实习|工作|项目|荣誉|获奖|实践|个人|自我|证书|论文|经历|社会|语言|校内|职业|专业|活动|获奖|education|skills?|work|experienc|project|research|award|summary|profile|publication|language|employment|certification|interest|training|volunteer|about)/i;
 const clean = (s: string) => (/^#[a-f\d]{6}$/i.test(s) ? s : undefined);
@@ -65,6 +69,33 @@ export function partition(
     }
     start = stop;
   }
+  // Join the longest valid date before looking for shared column starts.
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (!/^(?:\d|[a-z]{3})/i.test(r.text.trim()) || r.text.length > 40)
+      continue;
+    let best = i,
+      value = r.text.trim();
+    for (let j = i + 1; j < Math.min(i + 12, rows.length); j++) {
+      const q = rows[j],
+        gap = q.box[0] - end(rows[j - 1]);
+      if (
+        q.page !== r.page ||
+        Math.abs(q.baseline - r.baseline) > size * 0.32 ||
+        gap > size ||
+        gap < -size * 0.3 ||
+        Math.abs(q.size - r.size) > size * 0.3
+      )
+        break;
+      value += (gap > size * 0.12 ? " " : "") + q.text.trim();
+      if (date.test(value) || date.test(value.replace(/\s/g, ""))) best = j;
+    }
+    if (best > i) {
+      for (const q of rows.splice(i + 1, best - i))
+        combine(r, q, q.box[0] - end(r) > size * 0.12 ? " " : "");
+      r.dateOnly = true;
+    }
+  }
   let left = Math.min(...rows.map((r) => r.box[0])),
     top = Math.min(
       rows[0].box[1],
@@ -101,12 +132,26 @@ export function partition(
         (e) =>
           Math.min(Math.abs(end(e) - x), Math.abs(e.box[0] - x)) < size * 2,
       );
+      const prose = right.filter(
+        (r) => !r.dateOnly && r.text.trim().length > 3,
+      );
+      const aligned = right.filter((r) =>
+        side.some(
+          (l) =>
+            l.page === r.page &&
+            Math.abs(l.baseline - r.baseline) < size * 0.35,
+        ),
+      ).length;
+      const narrow = median(right.map((r) => r.box[2])) < width * 0.18;
       let score =
         right.length +
         Math.min(3, independent) +
         Number(band) * 3 -
         crossings * 2 -
-        3 * paired.length;
+        3 * paired.length -
+        (narrow && !independent && !band && aligned >= right.length * 0.75
+          ? 3
+          : 0);
       return {
         x,
         count: right.length,
@@ -118,6 +163,8 @@ export function partition(
         band,
         score,
         accept:
+          dates.length < right.length * 0.6 &&
+          (independent > 0 || band || prose.length >= 3) &&
           side.length >= 3 &&
           ((right.length >= 3 && spread > 3 * size) ||
             (right.length === 2 &&
@@ -135,6 +182,8 @@ export function partition(
     split = (best?.x ?? 0) - size * 0.5,
     columns = [1],
     background: any[] = [];
+  if (best && best.score <= 6)
+    ir.issues.push("分栏依据较弱，请在样式设置中核对单双栏与栏宽");
   if (best) {
     let f = (split - left) / (width - 2 * left);
     columns = [f, 1 - f];
@@ -179,7 +228,16 @@ export function partition(
         r.box[0] >= a.box[0],
     );
     if (a && (r.dateOnly || r.box[0] - end(a) < size * 4 || a.track < 0)) {
-      if (r.dateOnly && r.box[0] - end(a) > size * 2) {
+      if (!r.dateOnly) {
+        const sep = r.box[0] - end(a) > size * 0.2 ? " " : "";
+        a.runs ??= [{ text: a.text, bold: a.bold }];
+        a.runs.push({ text: sep + r.text, bold: r.bold });
+      }
+      if (
+        r.dateOnly &&
+        !a.dateOnly &&
+        (r.box[0] - end(a) > size * 2 || (a.bold && r.box[0] > width * 0.55))
+      ) {
         a.date = r.text;
         a.relation = { from: a.id, to: r.id, type: "date" };
       }
@@ -200,6 +258,12 @@ export function partition(
     if (Math.abs(r.box[0] + r.box[2] / 2 - width / 2) < size)
       r.align = "center";
   }
+  const name = rows[0];
+  if (
+    name.size > size * 1.3 &&
+    Math.abs(name.box[0] + name.box[2] / 2 - width / 2) < width * 0.055
+  )
+    name.align = "center";
   return {
     rows,
     columns,
@@ -231,6 +295,9 @@ export function classify(rows: Row[], size: number, ir: Evidence) {
     r.signature = [r.size?.toFixed(1), r.ink, !!r.bold].join("/");
     signatures.set(r.signature, 1 + (signatures.get(r.signature) || 0));
   }
+  const mainLeft = Math.min(
+    ...rows.filter((x) => x.track === 0 && x.box).map((x) => x.box[0]),
+  );
   for (let [i, r] of rows.entries()) {
     let prev = rows[i - 1],
       dy = r.baseline - prev?.baseline,
@@ -240,6 +307,26 @@ export function classify(rows: Row[], size: number, ir: Evidence) {
       repeated = signatures.get(r.signature) > 1;
     let short = r.text.length < 55,
       prior = label.test(r.text) && r.text.length < 30;
+    const mixed =
+      r.runs?.some((x: Row) => x.bold) && r.runs.some((x: Row) => !x.bold);
+    const indent =
+      ir.format === "pdf" && r.box && r.track === 0 && r.box[0] - mainLeft;
+    const list = !!(
+      r.bullet ||
+      /^[•●▪◦]/.test(r.text) ||
+      (indent &&
+        indent > size * 0.8 &&
+        indent < size * 3 &&
+        r.size < size * 1.22 &&
+        !r.date &&
+        rows.some(
+          (x) =>
+            x !== r &&
+            x.page === r.page &&
+            Math.abs(x.box[0] - r.box[0]) < 1 &&
+            Math.abs(x.baseline - r.baseline) < size * 2.1,
+        ))
+    );
     let signals = {
       outline: r.level != null ? 6 : 0,
       rule: r.rule || r.ruleEvidence ? 3 : 0,
@@ -254,6 +341,13 @@ export function classify(rows: Row[], size: number, ir: Evidence) {
     let score = Object.values(signals).reduce((a, b) => a + b, 0);
     r.heading =
       i > 0 &&
+      !list &&
+      !r.date &&
+      !(
+        /[。；]$/.test(r.text) ||
+        (!r.bold && r.text.length > 32 && !signals.rule && !signals.outline)
+      ) &&
+      !(mixed && !large && !signals.rule && !signals.outline) &&
       score >= 3.5 &&
       !(
         prev?.heading &&
@@ -266,17 +360,20 @@ export function classify(rows: Row[], size: number, ir: Evidence) {
     r.uncertain = i > 0 && score >= 2 && score <= 4;
     r.role = r.heading
       ? "heading"
-      : r.date || r.bold
-        ? "entry"
-        : /^[•●▪\-]/.test(r.text)
-          ? "bullet"
-          : "body";
+      : list
+        ? "bullet"
+        : r.date || (r.bold && !mixed && short && !/[。；]$/.test(r.text))
+          ? "entry"
+          : /^[•●▪\-]/.test(r.text)
+            ? "bullet"
+            : "body";
   }
   let result: any[] = [];
   for (let r of rows) {
     let a = result.at(-1);
     if (
       a &&
+      ir.format === "pdf" &&
       a.box &&
       a.track === r.track &&
       r.page === a.page &&
@@ -285,6 +382,8 @@ export function classify(rows: Row[], size: number, ir: Evidence) {
       r.baseline - (a.lastBaseline || a.baseline) < size * 1.78 &&
       r.baseline > a.baseline &&
       a.box[2] > size * 14 &&
+      !a.runs &&
+      !r.runs &&
       !/[。.!?；;]$/.test(a.text) &&
       !a.date
     ) {

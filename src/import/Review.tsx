@@ -222,27 +222,54 @@ export default function Review({ close }: { close: () => void }) {
     B("检查文件");
     const c = new AbortController();
     job.current = c;
-    const timer = setTimeout(() => {
-      c.abort();
-      if (job.current === c) {
-        B("");
-        E("处理超过 30 秒，请精简文件后重试");
-      }
-    }, limits.timeout);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function arm(loading: boolean) {
+      clearTimeout(timer);
+      timer = setTimeout(
+        () => {
+          c.abort();
+          if (job.current === c) {
+            B("");
+            E(
+              loading
+                ? "识别资源加载超时，请检查网络后重试"
+                : "本地处理超过 30 秒，请精简文件后重试",
+            );
+          }
+        },
+        loading ? 45000 : limits.timeout,
+      );
+    }
+    arm(false);
+    let loading = false;
+    const started = performance.now(),
+      stages: { stage: string; ms: number }[] = [];
     try {
       const d = await parseFile(f, c.signal, (s) => {
-        if (!c.signal.aborted) B(s);
+        if (c.signal.aborted) return;
+        stages.push({ stage: s, ms: performance.now() - started });
+        const next = s.startsWith("加载");
+        if (next !== loading) arm((loading = next));
+        B(s);
       });
       if (!c.signal.aborted) {
+        stages.push({ stage: "完成", ms: performance.now() - started });
+        performance.clearMeasures("import-stages");
+        performance.measure("import-stages", {
+          start: started,
+          detail: stages,
+        });
         draft(d.p);
         D(d);
       }
     } catch (err) {
       if (!c.signal.aborted)
         E(
-          err instanceof Error && err.message.length < 100
-            ? err.message
-            : "文档结构异常或超出支持范围，请另存后重试",
+          loading
+            ? "识别资源加载失败，请检查网络后重试"
+            : err instanceof Error && err.message.length < 100
+              ? err.message
+              : "文档结构异常或超出支持范围，请另存后重试",
         );
     } finally {
       clearTimeout(timer);
@@ -356,14 +383,20 @@ export default function Review({ close }: { close: () => void }) {
       </nav>
       {error && (
         <p className="warn" role="alert">
-          {error}
+          <span>{error}</span>{" "}
+          {file && !busy && <button onClick={() => read(file)}>重试</button>}
         </p>
       )}
       {!data || !shown || !p ? (
         <div className="drop">
           <h1>{busy || "拖入 Word 或 PDF 简历"}</h1>
           {busy ? (
-            <button onClick={reset}>取消解析</button>
+            <>
+              <p>
+                首次使用需要加载识别资源，耗时取决于网络状况。简历文件在本地处理，不会上传至服务器。
+              </p>
+              <button onClick={reset}>取消解析</button>
+            </>
           ) : (
             <>
               <p>

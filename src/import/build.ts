@@ -48,6 +48,11 @@ export function build(
   if (!rows.length) throw Error(ir.issues.join(" / ") || "没有可读内容");
   let size = median(rows.map((e) => e.size)) || 11;
   if (ir.format === "pdf") {
+    // Fragment counts over-weight small labels and dates. Measure sustained prose.
+    const prose = rows.filter((r) => !r.bold && r.text.length >= 24);
+    const typical = median(prose.map((r) => r.size));
+    if (prose.length >= 4 && typical > size && typical < size * 1.3)
+      size = typical;
     ({ rows, columns, margin, gap, background, candidates } = partition(
       ir,
       rows,
@@ -63,12 +68,18 @@ export function build(
         a &&
         r.track === a.track &&
         a.page === r.page &&
+        !r.date &&
+        !a.date &&
+        r.bold === a.bold &&
+        !r.runs?.some((part: { bold?: boolean }) => part.bold !== r.bold) &&
+        !a.runs?.some((part: { bold?: boolean }) => part.bold !== a.bold) &&
         r.size > 1.12 * size &&
         r.size === a.size &&
         a.ink === r.ink &&
         Math.abs(r.box[0] - a.box[0]) < size &&
         r.baseline - a.baseline < 2.2 * r.size
       ) {
+        delete a.runs;
         a.text += " " + r.text;
         a.refs.push(...r.refs);
         a.ruleEvidence ||= r.ruleEvidence;
@@ -88,7 +99,7 @@ export function build(
     const pair =
       i &&
       !r.date &&
-      /^((?:专业技能|教育背景|科研经历|项目经历|工作经历|实习经历|核心能力|skills|experience|education|projects)\s*[:：])\s*(.+)$/i.exec(
+      /^((?:专业技能|教育背景|科研经历|项目经历|工作经历|实习经历|核心能力|skills|experience|education|projects|profile|summary|research|awards)\s*[:：])\s*(.+)$/i.exec(
         r.text,
       );
     if (!pair) return [r];

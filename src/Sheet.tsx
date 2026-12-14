@@ -118,6 +118,7 @@ export function Sheet({ p, live = false }: { p: Project; live?: boolean }) {
             fontWeight: s.weight,
             "--accent": s.accent,
             "--para": s.paragraph + "pt",
+            "--entry-gap": (s.entryGap ?? 6) + "pt",
           } as CSSProperties
         }
       >

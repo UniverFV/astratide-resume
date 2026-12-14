@@ -140,6 +140,7 @@ const style = z.strictObject({
   weight: num(300, 800),
   line: num(1.15, 2.5),
   paragraph: num(0, 24),
+  entryGap: num(0, 24).optional(),
   space: num(0, 40),
   accent: color,
   ink: color,

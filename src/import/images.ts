@@ -38,7 +38,30 @@ export function classifyImages(p: Project, ir: Source) {
       width >= 30 &&
       width <= 160 &&
       ratio >= 0.52 &&
-      ratio <= 1.25
+      ratio <= 1.25 &&
+      // Prefer the full portrait to a smaller overlapping PDF image layer.
+      !pics.some((y) => {
+        if (
+          !x.box ||
+          !y.box ||
+          y.page !== x.page ||
+          y === x ||
+          Number(y.repeats) > 1 ||
+          /logo|徽标/i.test(String(y.alt))
+        )
+          return false;
+        const [a, b, c, d] = y.box;
+        return (
+          c <= 160 &&
+          c / d >= 0.52 &&
+          c / d <= 1.25 &&
+          c * d > width * height * 1.1 &&
+          a <= left + 1 &&
+          b <= top + 1 &&
+          a + c >= left + width - 1 &&
+          b + d >= top + height - 1
+        );
+      })
     )
       role = "avatar";
     else if (!upper && width > 60) role = "content";

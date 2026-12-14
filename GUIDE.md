@@ -1,5 +1,7 @@
 # 星汐简历制作器使用指南
 
+v0.9.0-beta.2 · 首页点击「下载」选择版本。首次导入需要加载识别资源，可取消或重试。升级不会自动修改旧稿，需要重新识别时请再次选择原文件。
+
 [在线体验](https://univerfv.github.io/astratide-resume/) · [GitHub Issues](https://github.com/UniverFV/astratide-resume/issues) · [Releases](https://github.com/UniverFV/astratide-resume/releases)
 
 ## 第一次使用

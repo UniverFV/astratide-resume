@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '26.13.0'
       - run: npm ci
-      - run: npm run check && npm run lint && node --test tests/public.test.ts
+      - run: npm run check && npm run lint && npm run unit
       - run: npm run build
       - run: node scripts/check-dist.mjs
       - uses: actions/upload-pages-artifact@v3

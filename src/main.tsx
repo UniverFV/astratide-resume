@@ -1,3 +1,5 @@
+import { Downloads } from "./Downloads";
+import downloads from "./downloads.json";
 import { usePages } from "./Pages";
 import { Crop } from "./Crop";
 import {
@@ -100,6 +102,7 @@ function Library({
           <span className="sep" />
           <Gallery enter={enter} />
           <ImportButton />
+          <Downloads />
           <div className="grow" />
           <span className="muted flex items-center gap-2">
             <HardDrive />
@@ -269,7 +272,7 @@ function Library({
         </div>
         <SampleNote />
         <p className="muted text-xs">
-          关于 · Astratide Resume v0.9.0-beta.1 ·
+          关于 · Astratide Resume {downloads.version} ·
           从文档到简历，自由编辑，轻松重建。
         </p>
       </main>

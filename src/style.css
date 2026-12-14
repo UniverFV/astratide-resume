@@ -547,7 +547,7 @@ section h2 {
   font-size: 0.95em;
 }
 article + article {
-  margin-top: 6pt;
+  margin-top: var(--entry-gap, 6pt);
 }
 .paper p:empty {
   min-height: 1lh;
