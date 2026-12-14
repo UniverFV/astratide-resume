@@ -1,0 +1,19 @@
+{
+  "version": "v0.9.0-beta.1",
+  "channel": "Beta",
+  "online": "https://univerfv.github.io/astratide-resume/",
+  "all": "https://github.com/UniverFV/astratide-resume/releases",
+  "win": {
+    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-windows-x64.zip",
+    "size": "5.86 MiB"
+  },
+  "src": {
+    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-source.zip",
+    "size": "3.67 MiB"
+  },
+  "web": {
+    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-web.zip",
+    "size": "2.38 MiB"
+  },
+  "sha": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/SHA256SUMS.txt"
+}

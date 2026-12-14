@@ -1,12 +1,24 @@
 ![Astratide Resume](public/brand/banner.svg)
 
-[在线体验](https://univerfv.github.io/astratide-resume/) · [GitHub Issues](https://github.com/UniverFV/astratide-resume/issues) · [Releases](https://github.com/UniverFV/astratide-resume/releases)
+<!-- downloads -->
+## 开始使用 · v0.9.0-beta.1 (Beta)
+
+[![在线使用](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-315FB0?style=for-the-badge)](https://univerfv.github.io/astratide-resume/) [![Windows 便携版](https://img.shields.io/badge/Windows%20%E4%BE%BF%E6%90%BA%E7%89%88-1B2A57?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-windows-x64.zip) [![开发者源码](https://img.shields.io/badge/%E5%BC%80%E5%8F%91%E8%80%85%E6%BA%90%E7%A0%81-6554AE?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-source.zip)
+
+|版本|适合人群|使用方式|大小|入口|
+|---|---|---|---|---|
+|**在线网页版 · 推荐**|日常使用|浏览器打开，无需安装|—|[立即使用](https://univerfv.github.io/astratide-resume/)|
+|Windows x64|离线使用|解压后双击 Astratide.exe|5.86 MiB|[下载便携版 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-windows-x64.zip)|
+|开发者源码|二次开发|Node 26 · `npm ci` → `npm run dev`|3.67 MiB|[下载源码 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-source.zip)|
+
+[静态网页部署包 (2.38 MiB)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/astratide-resume-v0.9.0-beta.1-web.zip) · [全部历史版本](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 校验文件](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.1/SHA256SUMS.txt)
+<!-- /downloads -->
 
 # 星汐简历制作器 · Astratide Resume
 
 [English](README.en.md) · [使用指南](GUIDE.md) · [参与开发](CONTRIBUTING.md) · [安全说明](SECURITY.md)
 
-**从文档到简历，自由编辑，轻松重建。** v0.9.0-beta.1 首次公开测试版。无需账户。可从空白、个人模板或八款内置模板开始，也可以导入已有文件。
+**从文档到简历，自由编辑，轻松重建。** 无需账户。可从空白、个人模板或八款内置模板开始，也可以导入已有文件。
 
 ![我的简历](docs/media/home.png)
 
