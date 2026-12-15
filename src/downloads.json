@@ -1,20 +1,20 @@
 {
-  "version": "v0.9.0-beta.3",
-  "channel": "Beta",
+  "version": "v0.9.0",
+  "channel": "Stable",
   "online": "https://univerfv.github.io/astratide-resume/",
   "repo": "https://github.com/UniverFV/astratide-resume",
   "all": "https://github.com/UniverFV/astratide-resume/releases",
   "win": {
-    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-windows-x64.zip",
-    "size": "5.87 MiB"
+    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-windows-x64.zip",
+    "size": "GitHub"
   },
   "src": {
-    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-source.zip",
-    "size": "3.70 MiB"
+    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-source.zip",
+    "size": "GitHub"
   },
   "web": {
-    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-web.zip",
-    "size": "2.39 MiB"
+    "url": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-web.zip",
+    "size": "GitHub"
   },
-  "sha": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/SHA256SUMS.txt"
+  "sha": "https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/SHA256SUMS.txt"
 }

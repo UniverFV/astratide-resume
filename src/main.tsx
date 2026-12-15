@@ -1,3 +1,8 @@
+import { Theme } from "./Theme";
+import { Monitor } from "./Health";
+import { Fit, Poster, watch } from "./Fit";
+import { record } from "./diag";
+import { Help } from "./Help";
 import { Resources, launchTemplate } from "./Resources";
 import { Wizard, Tips } from "./Guide";
 import { Downloads, RepoLink } from "./Downloads";
@@ -64,12 +69,12 @@ function fail(e: unknown) {
 function run(fn: () => Promise<unknown>) {
   void fn().catch(fail);
 }
-const samples = catalog.map((r) => create(r.template.id));
+
 function Thumb({ p }: { p: Project }) {
   return (
-    <div className="thumb" aria-hidden inert>
+    <Fit>
       <Sheet p={p} />
-    </div>
+    </Fit>
   );
 }
 function Library({
@@ -94,7 +99,7 @@ function Library({
     broken(invalid);
   }
   useEffect(() => {
-    load().catch(() => report(true));
+    load().catch(() => (record("read"), report(true)));
   }, []);
   return (
     <div className="home">
@@ -112,8 +117,13 @@ function Library({
           <ImportButton />
           <Downloads />
           <Resources />
+          <Help />
+          <Theme />
           <div className="grow" />
-          <span className="muted flex items-center gap-2">
+          <span
+            className="muted flex items-center gap-2"
+            title="数据仅保存在此浏览器"
+          >
             <HardDrive />
             数据仅保存在此浏览器
           </span>
@@ -270,7 +280,7 @@ function Library({
               }
             >
               <div className="sample">
-                <Thumb p={samples[i]} />
+                <Poster id={r.template.id} />
               </div>
               <div className="flex items-center">
                 <div className="grow">
@@ -319,10 +329,7 @@ function Studio({ p, initial }: { p: Project; initial: boolean }) {
       O(excess(paper));
     };
     measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(box);
-    observer.observe(paper);
-    return () => observer.disconnect();
+    return watch([box, paper], measure);
   }, [p, preview]);
   useEffect(() => {
     function key(e: KeyboardEvent) {
@@ -421,6 +428,8 @@ function Studio({ p, initial }: { p: Project; initial: boolean }) {
         </button>
       </nav>
       <div className="bar sub">
+        <Help />
+        <Theme />
         {!preview && (
           <>
             <button title="模块面板" onClick={() => L(!left)}>
@@ -462,6 +471,7 @@ function Studio({ p, initial }: { p: Project; initial: boolean }) {
           </button>
         ))}
       </div>
+      <Monitor />
       <div className="desk">
         {(left || drawer === "模块") && !preview && <Sections p={p} />}
         <div className="center">
@@ -515,12 +525,15 @@ function App() {
 class Boundary extends Component<{ children: ReactNode }> {
   state = { failed: false };
   static getDerivedStateFromError() {
+    record("render");
     return { failed: true };
   }
   render() {
     return this.state.failed ? (
       <main>
         显示异常，请先备份再刷新。
+        <Help />
+        <Theme />
         <button onClick={() => run(async () => backup(useFile.getState().p))}>
           下载当前数据
         </button>

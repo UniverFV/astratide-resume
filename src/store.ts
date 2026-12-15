@@ -49,6 +49,8 @@ export async function save() {
     }
     useFile.setState({ status: empty.status });
   } catch (e) {
+    if (typeof window !== "undefined")
+      window.dispatchEvent(new Event("save-failed"));
     useFile.setState({
       status:
         "保存失败 · " +

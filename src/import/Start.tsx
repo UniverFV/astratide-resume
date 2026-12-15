@@ -1,3 +1,4 @@
+import { Help } from "../Help";
 import { manual, ready } from "../Resources";
 import { useState, useEffect, type ReactNode } from "react";
 import { create } from "zustand";
@@ -70,6 +71,7 @@ function Loader() {
       <p style={{ marginBottom: 20 }}>
         首次使用需要加载识别资源，耗时取决于网络状况。简历文件在本地处理，不会上传至服务器。
       </p>
+      {failed && <Help />}
       {failed && (
         <>
           <button

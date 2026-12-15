@@ -1,3 +1,5 @@
+import { Fit, Poster, watch } from "./Fit";
+import { Help } from "./Help";
 import { ImportButton } from "./import/Start";
 import { useState, useEffect, useRef } from "react";
 import { launchTemplate } from "./Resources";
@@ -44,23 +46,31 @@ function Preview({ p }: { p: Project }) {
     [over, set] = useState(0);
   useEffect(() => {
     const el = ref.current!.querySelector<HTMLElement>(".paper")!;
-    const obs = new ResizeObserver(() => set(excess(el)));
-    obs.observe(el);
-    return () => obs.disconnect();
+    return watch([el], () => set(excess(el)));
   }, [p]);
   return (
     <div ref={ref} className="proof">
       {over > 0 && <p className="warn">超出 A4 约 {over} mm，应用后需调整</p>}
-      <Sheet p={p} />
+      <Fit full>
+        <Sheet p={p} />
+      </Fit>
     </div>
   );
 }
-const built = catalog.map((r) => ({
-  name: r.label,
-  description: r.description,
-  p: create(r.template.id),
-  user: undefined as Personal | undefined,
-}));
+const built = catalog.flatMap((r) => {
+  try {
+    return [
+      {
+        name: r.label,
+        description: r.description,
+        p: create(r.template.id),
+        user: undefined as Personal | undefined,
+      },
+    ];
+  } catch {
+    return [];
+  }
+});
 type Card = (typeof built)[number];
 function Modal({
   project,
@@ -165,7 +175,18 @@ function Modal({
             关闭
           </button>
         </div>
-        {error && <p className="warn">{error}</p>}
+        {built.length !== catalog.length && (
+          <p className="warn">
+            部分模板数据异常，已暂停使用。
+            <Help />
+          </p>
+        )}
+        {error && (
+          <p className="warn">
+            {error}
+            <Help />
+          </p>
+        )}
         {draft ? (
           <div className="proofBox">
             <Preview p={sample(draft)} />
@@ -358,9 +379,13 @@ function Modal({
                 return (
                   <div key={t.id} className="tile">
                     <button className="full" onClick={() => view(x)}>
-                      <div className="thumb" inert>
-                        <Sheet p={x.p} />
-                      </div>
+                      {u ? (
+                        <Fit>
+                          <Sheet p={x.p} />
+                        </Fit>
+                      ) : (
+                        <Poster id={t.id} />
+                      )}
                       <b>{x.name}</b>
                     </button>
                     <small>

@@ -27,7 +27,7 @@ export default defineConfig({
             ).replaceAll("\\", "/");
             if (
               isAbsolute(local) ||
-              !/^(?:$|index\.html$|(?:src|node_modules|brand|pdf-assets)\/)/.test(
+              !/^(?:$|index\.html$|(?:src|node_modules|brand|previews|pdf-assets)\/)/.test(
                 local,
               )
             )

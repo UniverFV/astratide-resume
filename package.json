@@ -1,6 +1,6 @@
 {
   "name": "astratide-resume",
-  "version": "0.9.0-beta.3",
+  "version": "0.9.0",
   "description": "星汐简历制作器 Astratide Resume",
   "private": true,
   "type": "module",

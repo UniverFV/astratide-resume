@@ -54,7 +54,12 @@ export async function insert(p: Project, copy = false) {
   q.doc.created = q.doc.updated = Date.now();
   q.rev = 0;
   if (copy) q.doc.name += " · 副本";
-  await db.files.add(q);
+  await db.transaction("rw", db.files, async () => {
+    await db.files.add(q);
+    const actual = await db.files.get(q.doc.id);
+    if (!actual || JSON.stringify(actual) !== JSON.stringify(q))
+      throw Error("创建校验失败，请检查本地存储");
+  });
   return q;
 }
 export async function erase(id: string, rev: number) {

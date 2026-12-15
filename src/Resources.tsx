@@ -1,3 +1,8 @@
+import { Health } from "./Health";
+import expected from "./core/expected.json";
+import { signature } from "./core/signature";
+import { record, resources } from "./diag";
+import { Help } from "./Help";
 import { useEffect, useRef } from "react";
 import { create } from "zustand";
 import { catalog, create as sample } from "./core/catalog";
@@ -25,6 +30,7 @@ const state = create(() => ({
 }));
 const pending = new Map<number, Promise<void>>();
 function status(i: number, v: string) {
+  resources[groups[i]] = v;
   state.setState((s) => ({
     values: s.values.map((x, j) => (i === j ? v : x)),
   }));
@@ -36,8 +42,13 @@ async function probe(i: number) {
       !!document.querySelector(".home")
     );
   if (i === 1)
-    return catalog.every(
-      (x) => project.parse(sample(x.template.id)).doc.sections.length,
+    return (
+      catalog.length === Object.keys(expected).length &&
+      Object.entries(expected).every(
+        ([id, hash]) =>
+          catalog.some((x) => x.template.id === id) &&
+          signature(sample(id)) === hash,
+      )
     );
   if (i === 2) {
     if (!window.indexedDB) return false;
@@ -62,6 +73,7 @@ export function ready(i: number, force = false) {
   if (!force && state.getState().values[i] === "已就绪")
     return Promise.resolve();
   status(i, "正在加载");
+  const start = performance.now();
   let timer: number;
   const job = Promise.race([
     probe(i),
@@ -86,6 +98,10 @@ export function ready(i: number, force = false) {
     )
     .finally(() => {
       clearTimeout(timer);
+      record(
+        resources[groups[i]] === "已就绪" ? "resource" : "missing",
+        Math.round(performance.now() - start),
+      );
       pending.delete(i);
     });
   pending.set(i, job);
@@ -131,6 +147,7 @@ export function Resources() {
       </button>
       {(s.opening || s.error) && (
         <div role="status" className="opening">
+          {s.error && <Help />}
           {s.opening ? "正在准备模板…" : s.error}
         </div>
       )}
@@ -143,6 +160,7 @@ export function Resources() {
           关闭资源管理
         </button>
         <h2>资源管理</h2>
+        <Help />
         <label>
           <input
             type="checkbox"
@@ -160,6 +178,7 @@ export function Resources() {
           />{" "}
           自动加载 · 关闭后手动加载
         </label>
+        <Health />
         {groups.map((x, i) => (
           <div className="resourceRow" key={x}>
             <b>{x}</b>
@@ -195,10 +214,17 @@ export async function launchTemplate(
   state.setState({ opening: true, error: "" });
   try {
     await Promise.all([ready(0), ready(1), ready(2)]);
+    record("open");
     const p = project.parse(make());
+    if (
+      Object.hasOwn(expected, p.doc.templateId) &&
+      signature(p) !== expected[p.doc.templateId as keyof typeof expected]
+    )
+      throw Error();
     if (!p.doc.sections.length) throw Error();
     enter(await insert(p));
   } catch {
+    record("template");
     state.setState({ error: "模板未能打开，请在资源管理中重新检测后再试。" });
     throw Error("初始化失败");
   } finally {

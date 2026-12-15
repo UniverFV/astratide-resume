@@ -151,7 +151,7 @@ nav b {
 }
 .thumb {
   width: 71%;
-  container-type: inline-size;
+
   margin: auto;
   pointer-events: none;
   background: white;
@@ -161,7 +161,6 @@ nav b {
 }
 .thumb .paper {
   transform-origin: top left;
-  transform: scale(calc(100cqw / 210mm));
 }
 .card > .flex {
   padding: 16px 21px;

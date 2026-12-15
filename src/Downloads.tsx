@@ -69,7 +69,8 @@ export function Downloads() {
             <img width="40" src="./brand/mark.svg" alt="" />
             <div>
               <span>
-                Astratide Resume　{d.version} · {d.channel}
+                Astratide Resume　{d.version} ·{" "}
+                {"Stable" === String(d.channel) ? "正式版" : d.channel}
               </span>
               <h2 id="editionTitle">选择使用方式</h2>
             </div>

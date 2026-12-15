@@ -8,6 +8,7 @@ const version = release.tag_name,
   repo = "https://github.com/UniverFV/astratide-resume",
   online = "https://univerfv.github.io/astratide-resume/";
 assert(!release.draft && /^v\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version));
+assert.equal(release.prerelease, version.includes("-"));
 assert.equal(release.html_url, repo + "/releases/tag/" + version);
 function asset(kind) {
   const name =

@@ -1,4 +1,4 @@
-name: Beta checks and optional Pages
+name: Release checks and optional Pages
 on:
   workflow_dispatch:
     inputs:

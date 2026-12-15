@@ -215,7 +215,7 @@ export function useLayout(p: Project, live: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current!;
-    if (!el.closest(".workspace,.review")) return;
+    if (!el.closest(".workspace,.review,.fitPaper")) return;
     let job = 0,
       closed = false;
     const render = () => {
@@ -227,7 +227,7 @@ export function useLayout(p: Project, live: boolean) {
       job = requestAnimationFrame(render);
     };
     render();
-    if (document.fonts.status === "loading") document.fonts.ready.then(queue);
+    if (document.fonts?.status === "loading") document.fonts.ready.then(queue);
     el.addEventListener("load", queue, true);
     el.addEventListener("repaginate", render);
     return () => {

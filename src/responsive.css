@@ -226,7 +226,7 @@
     padding: 8px;
   }
   .gallery .proof {
-    zoom: min(0.82, calc(90vw / 794px));
+    zoom: 1;
   }
   .gallery .proofBox aside {
     position: static;
@@ -271,7 +271,7 @@
     gap: 8px;
   }
   .cropArea {
-    zoom: min(1, calc(86vw / 460px));
+    zoom: var(--crop-fit, 0.55);
   }
   .cropBody > div:last-child {
     width: 100%;
@@ -401,4 +401,90 @@
   .fieldTree .fieldActions button {
     min-height: 32px;
   }
+}
+
+.help textarea,
+.help select,
+.help label {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #aab6cd;
+  border-radius: 8px;
+  margin: 6px 0;
+  font-size: 14px;
+}
+.help img {
+  max-height: 135px;
+}
+.helpBtn {
+  white-space: nowrap;
+  flex: none;
+}
+.home nav .wrap {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 72px;
+}
+@media (max-width: 1450px) {
+  .home nav .muted {
+    display: none;
+  }
+}
+@media print {
+  .help,
+  .helpBtn {
+    display: none !important;
+  }
+}
+.home nav .wrap {
+  padding-block: 8px;
+}
+.poster {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+}
+.poster img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.fitPaper {
+  overflow: hidden;
+  width: 100%;
+}
+.fitPaper .paper {
+  transform-origin: top left;
+}
+.gallery .proof {
+  zoom: 1;
+  width: min(100%, 650px);
+  min-width: 0;
+}
+.paper,
+.thumb {
+  color-scheme: only light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (max-width: 420px) {
+  .cropArea {
+    zoom: 0.57;
+  }
+}
+@media (min-width: 421px) and (max-width: 560px) {
+  .cropArea {
+    zoom: 0.74;
+  }
+}
+:root {
+  --app-ready: 1;
+}
+html[data-compat="true"] :not(.paper, .paper *) {
+  animation: none !important;
+  transition: none !important;
+}
+.health {
+  margin: 12px 0;
 }

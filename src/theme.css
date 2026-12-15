@@ -1,0 +1,208 @@
+.themeMode {
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+@media screen and (forced-colors: none) {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --line: #425375;
+    --blue: #a9c6ff;
+    background: #10182c;
+    color: #e5edff;
+  }
+  [data-theme="dark"]
+    :is(
+      body,
+      .home,
+      .workspace,
+      .desk,
+      .stage,
+      .review,
+      .gallery,
+      .compare,
+      .compare > div,
+      .proofBox,
+      .cropBody
+    ) {
+    background: #10182c;
+    color: #e5edff;
+  }
+  [data-theme="dark"]
+    :is(
+      nav,
+      aside,
+      footer,
+      dialog,
+      .bar,
+      .dock,
+      .tabs3,
+      .card,
+      .tile,
+      .panel3,
+      .open,
+      .veil > div,
+      .drop,
+      .tools,
+      .guide3,
+      .supportProject,
+      .gbar,
+      .filters,
+      .editionHeading,
+      .editionList > a,
+      .chosenField,
+      .mobileBody,
+      .settings,
+      .sections,
+      .resourceRow,
+      .opening,
+      .wrap > section,
+      .workspace .sub,
+      .review .compare > div:last-child
+    ):not(:where(.paper, .paper *, .wordPage, .wordPage *)) {
+    background: #1b2943 !important;
+    border-color: #405477 !important;
+    color: #edf3ff !important;
+  }
+  [data-theme="dark"]
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      summary,
+      b,
+      small,
+      strong,
+      p,
+      label,
+      .scope,
+      .muted,
+      .brand,
+      .motto,
+      .sampleNote,
+      .editionLinks,
+      .editionLinks a,
+      .editions a,
+      .fieldName,
+      output,
+      legend,
+      .name,
+      .tools small,
+      button
+    ):not(
+      :where(
+        .paper,
+        .paper *,
+        .wordPage,
+        .wordPage *,
+        .cropArea *,
+        .primary,
+        .warn
+      )
+    ) {
+    color: #e2ecff !important;
+  }
+  [data-theme="dark"]
+    :is(
+      button,
+      .btn,
+      input:not([type="color"], [type="range"], [type="checkbox"]),
+      textarea,
+      select,
+      .add,
+      .editionList span,
+      .full,
+      .sections details,
+      .sections details > div,
+      .settings details,
+      .tools,
+      .ways button
+    ):not(:where(.paper *, .wordPage *, .cropArea *, .primary, .card, .open)) {
+    background: #293d60 !important;
+    color: #f3f6ff !important;
+    border-color: #536c93 !important;
+  }
+  [data-theme="dark"]
+    :is(
+      .primary,
+      button:hover,
+      button[aria-pressed="true"],
+      .repoStar,
+      .getApp
+    ):not(:where(.paper *, .wordPage *)) {
+    background: #365fac !important;
+    color: white !important;
+  }
+  [data-theme="dark"]
+    :is(
+      .sample,
+      .proofBox,
+      .editionHeading,
+      .veil > section,
+      .compare > div:last-child > div,
+      .tile > div,
+      .settings > div,
+      .sections > div
+    ):not(:where(.paper *, .wordPage *)) {
+    background: #223352;
+    color: #ddeaff;
+  }
+  [data-theme="dark"] :is(.warn, .error):not(.paper *) {
+    color: #ffbf99 !important;
+    background: #462932 !important;
+  }
+  [data-theme="dark"] .orbit {
+    background: #fafbff;
+    border-radius: 9px;
+  }
+}
+.paper,
+.wordPage,
+.pdfPage,
+.poster img {
+  color-scheme: only light;
+}
+@media print {
+  html,
+  body {
+    background: white !important;
+    color-scheme: only light;
+  }
+  .themeMode,
+  .health {
+    display: none !important;
+  }
+}
+.paper,
+.wordPage {
+  color: #1e2c44;
+  --line: #e0e5ef;
+  --blue: #305bd9;
+}
+@media screen and (min-width: 1200px) {
+  .home nav .wrap {
+    gap: 8px;
+  }
+  .home nav .wrap > button,
+  .home nav .wrap > label {
+    padding-inline: 9px;
+  }
+  .home nav .wrap > .muted {
+    display: none;
+  }
+}
+@media screen and (forced-colors: none) {
+  [data-theme="dark"] .home .wrap > nav,
+  [data-theme="dark"] .home nav .wrap > label.btn,
+  [data-theme="dark"] .themeMode,
+  [data-theme="dark"] .help textarea,
+  [data-theme="dark"] .help input {
+    background: #293d60 !important;
+    color: #f3f6ff !important;
+  }
+  [data-theme="dark"] .poster span {
+    color: #1b2a57;
+  }
+}

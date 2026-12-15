@@ -190,9 +190,11 @@ export async function printSheet() {
     return alert(
       "此浏览器不支持打印。请下载 JSON 备份，在电脑浏览器恢复后导出 PDF。",
     );
-  await document.fonts.ready;
+  await document.fonts?.ready;
   const el = document.querySelector<HTMLElement>(".workspace .paper")!;
-  await Promise.all(Array.from(el.querySelectorAll("img"), (i) => i.decode()));
+  await Promise.all(
+    Array.from(el.querySelectorAll("img"), (i) => i.decode?.()),
+  );
   el.dispatchEvent(new Event("repaginate"));
   if (excess(el) || el.dataset.unsafe === "true")
     return alert("内容超出 A4，请减小字号、间距或页边距后再导出。");

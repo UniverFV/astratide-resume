@@ -1,3 +1,6 @@
+import { watch } from "../Fit";
+import { record } from "../diag";
+import { Help } from "../Help";
 import { photoDialog, PhotoEditor } from "../Photos";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { parseFile, type Parsed } from "./engine";
@@ -203,9 +206,7 @@ export default function Review({ close }: { close: () => void }) {
   useEffect(() => {
     const node = paper.current?.querySelector<HTMLElement>(".paper");
     if (!node) return;
-    const obs = new ResizeObserver(() => O(excess(node)));
-    obs.observe(node);
-    return () => obs.disconnect();
+    return watch([node], () => O(excess(node)));
   }, [shown]);
   function reset() {
     job.current?.abort();
@@ -246,6 +247,7 @@ export default function Review({ close }: { close: () => void }) {
     }
     arm(false);
     let loading = false;
+    record("import");
     const started = performance.now(),
       stages: { stage: string; ms: number }[] = [];
     try {
@@ -412,7 +414,8 @@ export default function Review({ close }: { close: () => void }) {
       </nav>
       {error && (
         <p className="warn" role="alert">
-          <span>{error}</span>{" "}
+          <span>{error}</span>
+          <Help />{" "}
           {file && !busy && <button onClick={() => read(file)}>重试</button>}
         </p>
       )}
