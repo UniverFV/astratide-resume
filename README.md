@@ -8,10 +8,10 @@
 |版本|适合人群|使用方式|大小|入口|
 |---|---|---|---|---|
 |**在线网页版 · 推荐**|日常使用|浏览器打开，无需安装|—|[立即使用](https://univerfv.github.io/astratide-resume/)|
-|Windows x64|离线使用|解压后双击 Astratide.exe|GitHub|[下载便携版 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-windows-x64.zip)|
-|开发者源码|二次开发|Node 26 · `npm ci` → `npm run dev`|GitHub|[下载源码 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-source.zip)|
+|Windows x64|离线使用|解压后双击 Astratide.exe|6.43 MiB|[下载便携版 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-windows-x64.zip)|
+|开发者源码|二次开发|Node 26 · `npm ci` → `npm run dev`|4.27 MiB|[下载源码 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-source.zip)|
 
-[静态网页部署包 (GitHub)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-web.zip) · [全部历史版本](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 校验文件](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/SHA256SUMS.txt)
+[静态网页部署包 (2.95 MiB)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-web.zip) · [全部历史版本](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 校验文件](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/SHA256SUMS.txt)
 <!-- /downloads -->
 
 **v0.9.0** · 新增兼容模式、动态 A4 预览、主题切换及可选本地诊断。反馈需主动分享。移动端真机仍需验证，降级请保留旧版备份。
