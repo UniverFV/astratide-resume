@@ -105,7 +105,11 @@ export function Settings({
   );
   return (
     <aside className="settings">
-      <h3>版式设置</h3>
+      <h3>全局设置</h3>
+      <p className="scope">
+        以下设置将调整整份简历的默认样式，已单独设置的局部样式不受对应属性影响。
+      </p>
+      {!a && <p className="scope">选中模块或其字段以调整模块样式。</p>}
       <Inspector p={p} />
       {!review && <Gallery project={p} />}
       {!review && <PagePanel p={p} />}
@@ -153,7 +157,69 @@ export function Settings({
       )}
       {a && (
         <details open key={id}>
-          <summary>当前模块 · {a.title}</summary>
+          <summary>模块设置 · {a.title}</summary>
+          <p className="scope">以下设置仅作用于当前模块。</p>
+          {(["titleFont", "body"] as const).map((k) => (
+            <div key={k}>
+              <b>{k === "body" ? "正文默认" : "模块标题"}</b>
+              {(["cn", "en"] as const).map((lang) => (
+                <label key={lang}>
+                  {lang === "cn" ? "中文" : "西文"}
+                  <select
+                    value={b?.[k]?.[lang] ?? ""}
+                    onChange={(e) =>
+                      edit((q) =>
+                        bind(q, id, {
+                          [k]: {
+                            ...b?.[k],
+                            [lang]: e.target.value || undefined,
+                          },
+                        }),
+                      )
+                    }
+                  >
+                    <option value="">继承</option>
+                    {(lang === "cn" ? cn : en).map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+              <label>
+                字重
+                <select
+                  value={String(b?.[k]?.bold ?? "")}
+                  onChange={(e) =>
+                    edit((q) =>
+                      bind(q, id, {
+                        [k]: {
+                          ...b?.[k],
+                          bold: e.target.value
+                            ? e.target.value === "true"
+                            : undefined,
+                        },
+                      }),
+                    )
+                  }
+                >
+                  <option value="">继承</option>
+                  <option value="true">加粗</option>
+                  <option value="false">常规</option>
+                </select>
+              </label>
+            </div>
+          ))}
+          {color("正文颜色", b?.body?.ink ?? s.ink, (ink) =>
+            edit((q) => bind(q, id, { body: { ...b?.body, ink } })),
+          )}
+          {range(
+            "模块行距",
+            b?.leading ?? s.line,
+            1,
+            3,
+            (leading) => edit((q) => bind(q, id, { leading })),
+            0.05,
+          )}
           {range("内边距", b?.pad ?? 0, 0, 16, (pad) =>
             edit((q) => bind(q, id, { pad })),
           )}
@@ -181,6 +247,9 @@ export function Settings({
             onClick={() =>
               edit((q) =>
                 bind(q, id, {
+                  body: undefined,
+                  titleFont: undefined,
+                  leading: undefined,
                   pad: undefined,
                   fill: undefined,
                   heading: undefined,

@@ -1,6 +1,7 @@
 import { edit, select, useFile } from "./store";
 import { type Project } from "./core/model";
 import { entry, section } from "./core/catalog";
+import { format } from "./format";
 import { Plain } from "./Rich";
 const keys = ["name", "role", "contact"] as const;
 type Key = (typeof keys)[number];
@@ -24,7 +25,10 @@ export function Profile({ p, live }: { p: Project; live: boolean }) {
               key={key}
               data-info={key}
               onFocus={() => live && select("profile:" + key)}
-              style={{ textAlign: align }}
+              style={{
+                textAlign: align,
+                ...format(p.doc.profile.styles?.[key]),
+              }}
             >
               {live ? (
                 <Plain

@@ -1,5 +1,6 @@
 import { ImportButton } from "./import/Start";
 import { useState, useEffect, useRef } from "react";
+import { launchTemplate } from "./Resources";
 import { createPortal } from "react-dom";
 import { catalog, create } from "./core/catalog";
 import { current, uid, type Project } from "./core/model";
@@ -10,7 +11,7 @@ import {
   install,
   type Personal,
 } from "./core/library";
-import { db, backup, insert, restoreDesign } from "./storage";
+import { db, backup, restoreDesign } from "./storage";
 import { edit } from "./store";
 import { Sheet, excess } from "./Sheet";
 type Props = { project?: Project; enter?: (p: Project) => void };
@@ -256,7 +257,7 @@ function Modal({
                 onClick={() =>
                   run(async () => {
                     if (project) edit((q) => install(q, current(card.p)));
-                    else enter!(await insert(card.p));
+                    else await launchTemplate(() => card.p, enter!);
                     close();
                   })
                 }

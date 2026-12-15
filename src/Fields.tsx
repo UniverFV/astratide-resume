@@ -9,7 +9,8 @@ import {
   type Project,
 } from "./core/model";
 import { edit, select, useFile } from "./store";
-import { Plain, Rich } from "./Rich";
+import { format } from "./format";
+import { Plain, Rich, activate } from "./Rich";
 import { clean } from "./safety";
 import {
   Copy,
@@ -174,7 +175,7 @@ export function Tree({ b }: { b: Entry }) {
                 <button
                   className="fieldName"
                   title={title}
-                  onClick={() => locate(id)}
+                  onClick={() => locate(id, innerWidth >= 1200)}
                 >
                   {f.hidden ? "隐藏 · " : ""}
                   {title} · {summary(f).slice(0, 20) || "空"}
@@ -183,6 +184,16 @@ export function Tree({ b }: { b: Entry }) {
                   <>
                     {f.role !== "rich" && (
                       <input
+                        onFocus={(ev) => {
+                          ev.currentTarget.dataset.mobileField = id;
+                          ev.currentTarget.dataset.mobileSection = document
+                            .querySelector<HTMLElement>(
+                              '[data-entry="' + b.id + '"]',
+                            )
+                            ?.closest<HTMLElement>("[data-section]")
+                            ?.dataset.section;
+                          activate(ev.currentTarget);
+                        }}
                         aria-label="字段内容"
                         placeholder={title}
                         value={f.value}
@@ -190,6 +201,27 @@ export function Tree({ b }: { b: Entry }) {
                           change(id, (_, a) => (a.value = e.target.value), id)
                         }
                       />
+                    )}
+                    {f.role === "rich" && innerWidth < 1200 && (
+                      <div
+                        className="mobileBody"
+                        data-mobile-section={
+                          document
+                            .querySelector<HTMLElement>(
+                              '[data-entry="' + b.id + '"]',
+                            )
+                            ?.closest<HTMLElement>("[data-section]")?.dataset
+                            .section
+                        }
+                        data-mobile-field={id}
+                      >
+                        <Rich
+                          value={f.value}
+                          change={(v) =>
+                            change(id, (_, a) => (a.value = v), id)
+                          }
+                        />
+                      </div>
                     )}
                     <div className="fieldActions">
                       <button
@@ -516,7 +548,7 @@ export function Item({
                   if (live) choose(k);
                 }}
                 style={{
-                  fontSize: f.size ? f.size + "pt" : undefined,
+                  ...format(f),
                   textAlign:
                     f.align ??
                     (slot(f) === "middle"

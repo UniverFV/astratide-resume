@@ -1,3 +1,4 @@
+import { format } from "./format";
 import { Profile } from "./Profile";
 import { useLayout } from "./Pages";
 import { Item } from "./Fields";
@@ -50,11 +51,18 @@ export function Sheet({ p, live = false }: { p: Project; live?: boolean }) {
           <section
             key={a.id}
             data-section={a.id}
+            data-kind={a.kind}
             data-break={a.breakBefore || undefined}
             className={selected === a.id ? "picked" : ""}
             onFocus={() => live && select(a.id)}
             onClick={() => live && select(a.id)}
             style={{
+              ...format(b?.body),
+              ...({
+                "--cn": b?.body?.cn ?? s.cn,
+                "--en": b?.body?.en ?? s.en,
+              } as CSSProperties),
+              lineHeight: b?.leading,
               padding: (b?.pad ?? 0) + "pt",
               marginTop: (b?.space ?? s.space) + "pt",
               fontSize: (b?.size ?? s.size) + "pt",
@@ -66,6 +74,8 @@ export function Sheet({ p, live = false }: { p: Project; live?: boolean }) {
                 fontSize: (b?.heading ?? s.heading) + "pt",
                 color: b?.accent ?? s.accent,
                 backgroundColor: b?.fill,
+                ...format(b?.titleFont),
+                ...format({ ...b?.titleFont, ...a.titleStyle }),
                 borderBottom: s.rule
                   ? (s.thickness ?? 1) +
                     "pt solid " +
@@ -117,6 +127,8 @@ export function Sheet({ p, live = false }: { p: Project; live?: boolean }) {
             color: s.ink,
             fontWeight: s.weight,
             "--accent": s.accent,
+            "--cn": s.cn,
+            "--en": s.en,
             "--para": s.paragraph + "pt",
             "--entry-gap": (s.entryGap ?? 6) + "pt",
           } as CSSProperties
@@ -174,6 +186,10 @@ export function excess(el: HTMLElement) {
   );
 }
 export async function printSheet() {
+  if (typeof window.print !== "function")
+    return alert(
+      "此浏览器不支持打印。请下载 JSON 备份，在电脑浏览器恢复后导出 PDF。",
+    );
   await document.fonts.ready;
   const el = document.querySelector<HTMLElement>(".workspace .paper")!;
   await Promise.all(Array.from(el.querySelectorAll("img"), (i) => i.decode()));
@@ -184,7 +200,10 @@ export async function printSheet() {
     return alert("请先填写简历");
   if (
     confirm(
-      "选择「另存为 PDF」 • A4 纵向 • 缩放 100% • 无边距 • 关闭页眉页脚 • 开启背景图形",
+      (innerWidth < 1200
+        ? "若系统未提供 PDF 保存，请下载备份并在电脑浏览器恢复后导出。\n"
+        : "") +
+        "选择「另存为 PDF」 • A4 纵向 • 缩放 100% • 无边距 • 关闭页眉页脚 • 开启背景图形",
     )
   )
     window.print();

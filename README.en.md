@@ -1,18 +1,20 @@
 ![Astratide Resume](public/brand/banner.svg)
 
 <!-- downloads -->
-## Get Started · v0.9.0-beta.2 (Beta)
+## Get Started · v0.9.0-beta.3 (Beta)
 
-[![Open app](https://img.shields.io/badge/Open%20app-315FB0?style=for-the-badge)](https://univerfv.github.io/astratide-resume/) [![Windows x64](https://img.shields.io/badge/Windows%20x64-1B2A57?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-windows-x64.zip) [![Source code](https://img.shields.io/badge/Source%20code-6554AE?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-source.zip)
+[![Open app](https://img.shields.io/badge/Open%20app-315FB0?style=for-the-badge)](https://univerfv.github.io/astratide-resume/) [![Windows x64](https://img.shields.io/badge/Windows%20x64-1B2A57?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-windows-x64.zip) [![Source code](https://img.shields.io/badge/Source%20code-6554AE?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-source.zip)
 
 |Edition|Best for|How to start|Size|Link|
 |---|---|---|---|---|
 |**Web · Recommended**|Most users|Open in a browser, no installation|—|[Open app](https://univerfv.github.io/astratide-resume/)|
-|Windows x64|Offline use|Extract and double-click Astratide.exe|5.86 MiB|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-windows-x64.zip)|
-|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|3.68 MiB|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-source.zip)|
+|Windows x64|Offline use|Extract and double-click Astratide.exe|—|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-windows-x64.zip)|
+|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|—|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-source.zip)|
 
-[Static web ZIP (2.39 MiB)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/SHA256SUMS.txt)
+[Static web ZIP (—)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/SHA256SUMS.txt)
 <!-- /downloads -->
+
+**Beta.3** · Responsive layouts, guided creation, Resource Manager and per-field formatting. Keep an older backup for downgrades. Previous versions may reject new style properties. Mobile testing used simulated viewports.
 
 # Astratide Resume · 星汐简历制作器
 

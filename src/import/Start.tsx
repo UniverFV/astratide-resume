@@ -1,3 +1,4 @@
+import { manual, ready } from "../Resources";
 import { useState, useEffect, type ReactNode } from "react";
 import { create } from "zustand";
 
@@ -7,6 +8,8 @@ export function ImportButton({ close }: { close?: () => void }) {
     <button
       className="btn"
       onClick={() => {
+        if (manual(3) && !confirm("加载导入工作台？只下载本应用的程序资源。"))
+          return;
         close?.();
         showing.setState(true);
       }}
@@ -30,7 +33,8 @@ function Loader() {
       fail(true);
     }, 45000);
     const start = performance.now();
-    import("./Review")
+    ready(3)
+      .then(() => import("./Review"))
       .then(
         (m) => {
           if (active) {

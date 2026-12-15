@@ -7,7 +7,7 @@ purify.addHook("uponSanitizeAttribute", (_, a) => {
       .split(";")
       .map((v) => v.trim())
       .filter((v) =>
-        /^(text-align:\s*(left|center|right)|font-size:\s*(?:[89]|[12]\d|3[0-6])(?:px|pt)|color:\s*(?:#[\da-f]{6}|rgb\([\d, ]+\))|font-weight:\s*(?:bold|700)|font-style:\s*italic|text-decoration:\s*(?:underline|line-through))$/i.test(
+        /^(font-family:\s*(?:(?:Arial|Georgia|Times New Roman|Calibri|Microsoft YaHei|SimSun|KaiTi|SimHei|var\(--(?:cn|en)\)|["'](?:Times New Roman|Microsoft YaHei)["'])(?:,\s*)?){1,2}|text-align:\s*(left|center|right)|font-size:\s*(?:[89]|[12]\d|3[0-6])(?:px|pt)|color:\s*(?:#[\da-f]{6}|rgb\([\d, ]+\))|font-weight:\s*(?:bold|700)|font-style:\s*italic|text-decoration:\s*(?:underline|line-through))$/i.test(
           v,
         ),
       )

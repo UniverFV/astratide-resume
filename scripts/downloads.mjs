@@ -38,7 +38,7 @@ const all = repo + "/releases";
 write(
   "src/downloads.json",
   JSON.stringify(
-    { version, channel, online, all, win, src, web, sha: sha.url },
+    { version, channel, online, repo, all, win, src, web, sha: sha.url },
     null,
     2,
   ) + "\n",

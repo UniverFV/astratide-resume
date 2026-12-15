@@ -1,18 +1,20 @@
 ![Astratide Resume](public/brand/banner.svg)
 
 <!-- downloads -->
-## 开始使用 · v0.9.0-beta.2 (Beta)
+## 开始使用 · v0.9.0-beta.3 (Beta)
 
-[![在线使用](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-315FB0?style=for-the-badge)](https://univerfv.github.io/astratide-resume/) [![Windows 便携版](https://img.shields.io/badge/Windows%20%E4%BE%BF%E6%90%BA%E7%89%88-1B2A57?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-windows-x64.zip) [![开发者源码](https://img.shields.io/badge/%E5%BC%80%E5%8F%91%E8%80%85%E6%BA%90%E7%A0%81-6554AE?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-source.zip)
+[![在线使用](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-315FB0?style=for-the-badge)](https://univerfv.github.io/astratide-resume/) [![Windows 便携版](https://img.shields.io/badge/Windows%20%E4%BE%BF%E6%90%BA%E7%89%88-1B2A57?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-windows-x64.zip) [![开发者源码](https://img.shields.io/badge/%E5%BC%80%E5%8F%91%E8%80%85%E6%BA%90%E7%A0%81-6554AE?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-source.zip)
 
 |版本|适合人群|使用方式|大小|入口|
 |---|---|---|---|---|
 |**在线网页版 · 推荐**|日常使用|浏览器打开，无需安装|—|[立即使用](https://univerfv.github.io/astratide-resume/)|
-|Windows x64|离线使用|解压后双击 Astratide.exe|5.86 MiB|[下载便携版 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-windows-x64.zip)|
-|开发者源码|二次开发|Node 26 · `npm ci` → `npm run dev`|3.68 MiB|[下载源码 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-source.zip)|
+|Windows x64|离线使用|解压后双击 Astratide.exe|—|[下载便携版 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-windows-x64.zip)|
+|开发者源码|二次开发|Node 26 · `npm ci` → `npm run dev`|—|[下载源码 ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-source.zip)|
 
-[静态网页部署包 (2.39 MiB)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/astratide-resume-v0.9.0-beta.2-web.zip) · [全部历史版本](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 校验文件](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.2/SHA256SUMS.txt)
+[静态网页部署包 (—)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-web.zip) · [全部历史版本](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 校验文件](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/SHA256SUMS.txt)
 <!-- /downloads -->
+
+**Beta.3** · 支持多端布局、引导创建、资源管理与字段格式调整。手机采用视口模拟验证。降级请保留旧版备份，旧程序可能无法读取新增样式。
 
 # 星汐简历制作器 · Astratide Resume
 

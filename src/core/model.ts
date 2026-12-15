@@ -23,12 +23,27 @@ export const labels = {
 };
 export type Kind = keyof typeof labels;
 const kind = z.enum(Object.keys(labels) as Kind[]);
+const typography = z.strictObject({
+  cn: z.enum(cn).optional(),
+  en: z.enum(en).optional(),
+  ink: color.optional(),
+  bold: z.boolean().optional(),
+  italic: z.boolean().optional(),
+  underline: z.boolean().optional(),
+  strike: z.boolean().optional(),
+});
+const local = typography.extend({
+  size: num(8, 36).optional(),
+  align: align.optional(),
+});
+export type Local = z.infer<typeof local>;
 const field = z.strictObject({
+  ...typography.shape,
   fid: id.optional(),
   label: z.string().max(60).optional(),
   hidden: z.boolean().optional(),
   align: align.optional(),
-  size: num(8, 30).optional(),
+  size: num(8, 36).optional(),
   slot: z.enum(["start", "middle", "end", "full"]).optional(),
   role: z.enum(["title", "date", "place", "rich"]),
   value: text,
@@ -41,6 +56,7 @@ const entry = z.strictObject({
     .refine((a) => new Set(a.map((f) => f.fid ?? f.role)).size === a.length),
 });
 const section = z.strictObject({
+  titleStyle: local.optional(),
   id,
   kind,
   title: text,
@@ -95,6 +111,13 @@ const doc = z.strictObject({
   created: z.number(),
   updated: z.number(),
   profile: z.strictObject({
+    styles: z
+      .strictObject({
+        name: local.optional(),
+        role: local.optional(),
+        contact: local.optional(),
+      })
+      .optional(),
     lines: z
       .array(
         z.strictObject({
@@ -174,6 +197,9 @@ const templateBase = z.strictObject({
   style,
 });
 const binding = z.strictObject({
+  body: typography.optional(),
+  titleFont: typography.optional(),
+  leading: num(1, 3).optional(),
   sectionId: id,
   pad: num(0, 16).optional(),
   fill: color.optional(),

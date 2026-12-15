@@ -7,10 +7,40 @@ import {
   ArrowUpRight,
   X,
   History,
+  Star,
 } from "lucide-react";
 import d from "./downloads.json";
 import "./downloads.css";
 
+export function RepoLink({
+  footer = false,
+  plain = false,
+}: {
+  footer?: boolean;
+  plain?: boolean;
+}) {
+  return (
+    <a
+      className={plain ? "repoPlain" : "repoStar"}
+      href={d.repo}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {!footer && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="none"
+        >
+          <path d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.22.75-.54v-2.13c-3.07.66-3.72-1.3-3.72-1.3-.48-1.24-1.2-1.58-1.2-1.58-1-.68.08-.68.08-.68 1.12.09 1.7 1.15 1.7 1.15.98 1.68 2.58 1.2 3.2.92.1-.72.39-1.2.7-1.48-2.45-.28-5.03-1.23-5.03-5.46 0-1.2.43-2.2 1.14-2.97-.1-.28-.48-1.41.11-2.93 0 0 .94-.3 3.04 1.14a10.6 10.6 0 0 1 5.51 0c2.1-1.44 3.04-1.14 3.04-1.14.59 1.52.21 2.65.11 2.93.72.77 1.14 1.77 1.14 2.97 0 4.24-2.59 5.18-5.05 5.45.4.35.75 1.02.75 2.05v3.06c0 .32.2.64.76.54A11 11 0 0 0 12 1Z" />
+        </svg>
+      )}
+      {plain ? "访问开源仓库" : footer ? "为项目点亮 Star" : "GitHub · Star"}
+      {!plain && <Star aria-hidden="true" fill="currentColor" />}
+    </a>
+  );
+}
 export function Downloads() {
   const ref = useRef<HTMLDialogElement>(null);
   const here =
@@ -96,6 +126,7 @@ export function Downloads() {
           </div>
           <p>网页版与便携版的数据相互独立。切换前请先备份简历。</p>
           <div className="editionLinks">
+            <RepoLink plain />
             <a href={d.all} target="_blank" rel="noreferrer">
               <History />
               全部发行版本

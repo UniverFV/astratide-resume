@@ -1,0 +1,404 @@
+.dock,
+.tabs3 {
+  display: none;
+}
+.panel3 {
+  margin: auto;
+  width: min(92vw, 490px);
+  padding: 24px;
+  max-height: 90dvh;
+  border-radius: 20px;
+  color: #1b2a57;
+  box-shadow: 0 20px 90px #16264a33;
+}
+.panel3::backdrop {
+  background: #17265266;
+}
+.panel3 h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 6px 0 16px;
+}
+.panel3 p,
+.scope {
+  font-size: 13px;
+  color: #586785;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.resourceRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px solid #e4ebf7;
+  padding: 10px 0;
+}
+.opening {
+  position: fixed;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1b2a57;
+  color: white;
+  padding: 12px;
+  z-index: 120;
+}
+.tools {
+  overflow: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+.tools > * {
+  flex: none;
+}
+.tools select {
+  max-width: 82px;
+}
+.tools small {
+  font-size: 12px;
+  color: #425580;
+}
+.tools button[aria-pressed="true"],
+.dock [aria-pressed="true"],
+.tabs3 [aria-pressed="true"] {
+  background: #e6f2ff;
+  color: #2058aa;
+}
+.tools button[aria-pressed="mixed"] {
+  background: #f5edff;
+}
+@media screen and (max-width: 1199px) {
+  .home nav .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0;
+    gap: 5px;
+  }
+  .home nav .grow,
+  .home nav .muted,
+  .sep {
+    display: none;
+  }
+  .home nav b {
+    flex: 1 1 76%;
+    font-size: 16px;
+  }
+  .home nav :is(button, label) {
+    font-size: 13px;
+    padding: 7px;
+    min-height: 38px;
+  }
+  .home nav .orbit {
+    width: 30px;
+  }
+  .home h1 {
+    font-size: 20px;
+  }
+  .workspace {
+    min-width: 0;
+  }
+  .workspace > .bar {
+    padding: 6px;
+    gap: 3px;
+    max-width: 100vw;
+  }
+  .workspace .brand,
+  .sub button[title$="面板"],
+  .workspace > nav .btn {
+    display: none;
+  }
+  .workspace .name {
+    width: 0;
+    min-width: 50px;
+    flex: 1;
+  }
+  .workspace > nav button {
+    padding: 6px;
+  }
+  .workspace > nav .primary {
+    font-size: 12px;
+  }
+  .workspace .sub {
+    overflow: auto;
+    white-space: nowrap;
+  }
+  .workspace .sub > * {
+    flex: none;
+  }
+  .workspace .tools {
+    padding: 0;
+    margin: 0;
+    border: none;
+    overflow: visible;
+  }
+  .workspace .tools select {
+    height: 34px;
+  }
+  .workspace .desk {
+    position: relative;
+    overflow: hidden;
+  }
+  .desk > aside {
+    display: none;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(90vw, 340px);
+    z-index: 20;
+    box-shadow: 0 0 24px #1b2a5733;
+    overscroll-behavior: contain;
+  }
+  [data-drawer="模块"] .desk > .sections,
+  [data-drawer="样式"] .desk > .settings {
+    display: block;
+  }
+  .desk > .settings {
+    left: auto;
+    right: 0;
+  }
+  .dock,
+  .tabs3 {
+    display: flex;
+    background: white;
+    gap: 3px;
+    padding: 5px 6px max(5px, env(safe-area-inset-bottom));
+    border-top: 1px solid #dee6f5;
+  }
+  .dock {
+    order: 5;
+  }
+  .dock button,
+  .tabs3 button {
+    flex: 1;
+    padding: 9px 2px;
+    font-size: 14px;
+  }
+  .workspace .stage {
+    padding: 12px 10px;
+  }
+  .workspace .center footer {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .mobileBody {
+    background: white;
+    border: 1px solid #ccd8ef;
+    padding: 10px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .fieldTree input,
+  .name {
+    font-size: 16px;
+  }
+  .review .compare {
+    display: block;
+    overflow: hidden;
+  }
+  .compare > div {
+    height: 100%;
+  }
+  .review .compare[data-tab="0"] > div:not(:first-child),
+  .review .compare[data-tab="1"] > div:not(:nth-child(2)),
+  .review .compare[data-tab="2"] > div:not(:nth-child(3)) {
+    display: none;
+  }
+  .review > .bar {
+    overflow: auto;
+    flex-wrap: nowrap;
+    min-height: 48px;
+    gap: 5px;
+    padding: 6px;
+  }
+  .review > .bar > * {
+    flex: none;
+    white-space: nowrap;
+  }
+  .review .drop {
+    margin: 5vh auto;
+    max-width: 93%;
+    padding: 16px;
+    overflow: auto;
+  }
+  .gallery .proofBox {
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+  }
+  .gallery .proof {
+    zoom: min(0.82, calc(90vw / 794px));
+  }
+  .gallery .proofBox aside {
+    position: static;
+    width: 100%;
+    max-height: none;
+  }
+  .gallery :is(.filters, .gbar) {
+    flex-wrap: wrap;
+    gap: 5px;
+    height: auto;
+    padding: 10px;
+  }
+  .gallery .tiles {
+    padding: 10px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .home .cards {
+    grid-template-columns: 1fr;
+  }
+  .workspace > nav {
+    flex-wrap: wrap;
+  }
+  .workspace > nav .grow {
+    display: none;
+  }
+  .workspace > nav small {
+    order: 4;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+  }
+  .workspace > nav .primary svg {
+    display: none;
+  }
+  .cropper [role="dialog"] {
+    padding: 12px;
+    width: 96vw;
+  }
+  .cropBody {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cropArea {
+    zoom: min(1, calc(86vw / 460px));
+  }
+  .cropBody > div:last-child {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .cropBody > div:last-child canvas {
+    max-height: 85px;
+    width: 80px;
+  }
+  .panel3 {
+    padding: 16px;
+  }
+  .editions {
+    max-width: 96vw;
+    overflow: auto;
+    max-height: 92dvh;
+  }
+  .home .wrap > .flex .primary {
+    font-size: 13px;
+    padding: 9px;
+  }
+}
+@media print {
+  .dock,
+  .tabs3,
+  .guide3,
+  .opening {
+    display: none !important;
+  }
+}
+.ways,
+.choices,
+.guide3 {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.guide3 {
+  background: #eff5ff;
+  color: #345080;
+  padding: 6px 10px;
+  font-size: 13px;
+  justify-content: center;
+}
+.guide3 button {
+  color: #1d50a4;
+}
+.wizard select {
+  padding: 9px;
+  border: 1px solid #ccd8ef;
+  border-radius: 8px;
+  margin: 10px 4px;
+}
+.wizard .choices {
+  justify-content: flex-start;
+}
+.wizard h3 {
+  margin-top: 15px;
+}
+@media screen {
+  .paper [data-info="name"] [data-hint]:empty:before {
+    content: "点击填写姓名";
+  }
+  .paper [data-info="contact"] [data-hint]:empty:before {
+    content: "联系电话 · 电子邮箱";
+  }
+  [data-kind="education"] [data-role="title"] [data-hint]:empty:before {
+    content: "学校名称";
+  }
+  [data-kind="education"] [data-role="place"] [data-hint]:empty:before {
+    content: "专业";
+  }
+  [data-kind="education"] .tiptap p:only-child:has(> br:only-child):before {
+    content: "GPA、专业排名或核心课程";
+  }
+  [data-kind="skill"] .tiptap p:only-child:has(> br:only-child):before {
+    content: "编程语言、专业软件或语言能力";
+  }
+  [data-kind="project"] .tiptap p:only-child:has(> br:only-child):before {
+    content: "项目背景、个人贡献与实际成果";
+  }
+  [data-kind="project"] [data-role="place"] [data-hint]:empty:before {
+    content: "担任角色";
+  }
+  [data-kind="award"] [data-role="title"] [data-hint]:empty:before {
+    content: "荣誉名称";
+  }
+  [data-kind="award"] [data-role="place"] [data-hint]:empty:before {
+    content: "获奖级别";
+  }
+  .lineRow:has([data-role="title"] [data-hint]:empty) .blankDate {
+    width: auto;
+    height: auto;
+    flex: auto;
+    overflow: visible;
+  }
+  .lineRow .blankDate [data-hint]:empty:before {
+    content: "起止时间";
+  }
+  [data-kind="award"] .blankDate [data-hint]:empty:before {
+    content: "获奖时间";
+  }
+}
+@media screen and (max-width: 767px) {
+  .home main > .flex {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ways {
+    justify-content: start;
+  }
+  .guide3 {
+    font-size: 11px;
+  }
+  .guide3 span {
+    flex: 1;
+    min-width: 128px;
+    line-height: 1.4;
+  }
+  .workspace .sub {
+    scrollbar-width: thin;
+  }
+  .fieldTree .fieldActions button {
+    min-height: 32px;
+  }
+}

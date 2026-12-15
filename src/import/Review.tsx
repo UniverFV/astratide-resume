@@ -131,7 +131,9 @@ function Original({ d, page }: { d: Parsed; page: number }) {
     </div>
   );
 }
+import { manual, ready } from "../Resources";
 export default function Review({ close }: { close: () => void }) {
+  const [tab, setTab] = useState(1);
   const { p, past, future } = useFile(),
     [file, F] = useState<File>(),
     [data, D] = useState<Parsed>(),
@@ -139,7 +141,9 @@ export default function Review({ close }: { close: () => void }) {
     [error, E] = useState(""),
     [mode, M] = useState("完整简历"),
     [zoom, Z] = useState(
-      Math.max(0.35, Math.min(0.8, (innerWidth - 360) / 1600)),
+      innerWidth < 1200
+        ? Math.min(1, (innerWidth - 32) / 794)
+        : Math.max(0.35, Math.min(0.8, (innerWidth - 360) / 1600)),
     ),
     [page, P] = useState(0),
     [panel, T] = useState("结构"),
@@ -245,6 +249,31 @@ export default function Review({ close }: { close: () => void }) {
     const started = performance.now(),
       stages: { stage: string; ms: number }[] = [];
     try {
+      const kind = /[.]pdf$/i.test(f.name)
+        ? 5
+        : /[.]docx$/i.test(f.name)
+          ? 4
+          : 0;
+      if (kind) {
+        if (
+          manual(kind) &&
+          !confirm("加载并使用对应阅读器？文件仅在本机处理。")
+        ) {
+          reset();
+          return;
+        }
+        B("加载识别组件 · " + (kind === 5 ? "PDF" : "Word"));
+        arm(true);
+        loading = true;
+        try {
+          await ready(kind);
+        } catch {
+          throw Error("资源不可用");
+        }
+        if (c.signal.aborted) return;
+        arm(false);
+        loading = false;
+      }
       const d = await parseFile(f, c.signal, (s) => {
         if (c.signal.aborted) return;
         stages.push({ stage: s, ms: performance.now() - started });
@@ -505,8 +534,23 @@ export default function Review({ close }: { close: () => void }) {
               )
             )}
           </div>
+          <div className="tabs3">
+            {["原始文档", "重建初稿", "校对操作"].map((x, i) => (
+              <button
+                key={x}
+                aria-pressed={tab === i}
+                onClick={() => setTab(i)}
+              >
+                {x}
+              </button>
+            ))}
+            <button onClick={() => Z(Math.min(1, (innerWidth - 32) / 794))}>
+              适宽
+            </button>
+          </div>
           <div
             className="compare"
+            data-tab={tab}
             data-fonts={JSON.stringify(p.diagnostics?.fonts)}
             data-time={JSON.stringify(data.timing)}
             data-unassigned={data.model.analysis.unassigned.length}

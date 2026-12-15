@@ -1,4 +1,6 @@
-import { Downloads } from "./Downloads";
+import { Resources, launchTemplate } from "./Resources";
+import { Wizard, Tips } from "./Guide";
+import { Downloads, RepoLink } from "./Downloads";
 import downloads from "./downloads.json";
 import { usePages } from "./Pages";
 import { Crop } from "./Crop";
@@ -51,6 +53,7 @@ import { catalog, create, label } from "./core/catalog";
 import { migrate, type Project } from "./core/model";
 import "./style.css";
 import "./upgrade.css";
+import "./responsive.css";
 function fail(e: unknown) {
   alert(
     e instanceof Error && e.message.includes("冲突")
@@ -97,12 +100,18 @@ function Library({
     <div className="home">
       <nav>
         <div className="wrap flex items-center gap-3">
-          <img className="orbit" alt="" src="./brand/mark.svg" />
-          <b>星汐简历制作器 · Astratide Resume</b>
+          <div className="wordmark">
+            <img className="orbit" alt="" src="./brand/mark.svg" />
+            <b>
+              星汐简历制作器<small lang="en">Astratide Resume</small>
+            </b>
+          </div>
+          <RepoLink />
           <span className="sep" />
           <Gallery enter={enter} />
           <ImportButton />
           <Downloads />
+          <Resources />
           <div className="grow" />
           <span className="muted flex items-center gap-2">
             <HardDrive />
@@ -130,15 +139,18 @@ function Library({
           <h1>
             我的简历 <small>{files.length}</small>
           </h1>
-          <button
-            className="primary"
-            onClick={() =>
-              run(async () => enter(await insert(create("academic", true))))
-            }
-          >
-            <Plus />
-            新建空白简历
-          </button>
+          <div className="ways">
+            <Wizard enter={enter} />{" "}
+            <button
+              className="btn"
+              onClick={() =>
+                run(async () => enter(await insert(create("academic", true))))
+              }
+            >
+              <Plus />
+              新建空白简历
+            </button>
+          </div>
         </div>
         {error && <p role="alert">无法打开本地数据库，请检查浏览器权限。</p>}
         {bad.map((x, i) => (
@@ -254,7 +266,7 @@ function Library({
               className="card"
               key={r.template.id}
               onClick={() =>
-                run(async () => enter(await insert(create(r.template.id))))
+                run(() => launchTemplate(() => create(r.template.id), enter))
               }
             >
               <div className="sample">
@@ -270,6 +282,16 @@ function Library({
             </button>
           ))}
         </div>
+        <section className="supportProject">
+          <div>
+            <h2>免费使用，始终开源</h2>
+            <p>
+              如果星汐简历制作器对你有所帮助，欢迎在 GitHub 上点亮一颗
+              Star，你的支持是项目持续更新的动力。
+            </p>
+          </div>
+          <RepoLink footer />
+        </section>
         <SampleNote />
         <p className="muted text-xs">
           关于 · Astratide Resume {downloads.version} ·
@@ -282,8 +304,9 @@ function Library({
 function Studio({ p, initial }: { p: Project; initial: boolean }) {
   const { status, past, future } = useFile(),
     [preview, toggle] = useState(initial),
-    [left, L] = useState(innerWidth >= 1050),
-    [right, R] = useState(innerWidth >= 900),
+    [left, L] = useState(true),
+    [drawer, setDrawer] = useState(""),
+    [right, R] = useState(true),
     [zoom, Z] = useState(0),
     [fit, F] = useState(0.9),
     [over, O] = useState(0);
@@ -318,7 +341,13 @@ function Studio({ p, initial }: { p: Project; initial: boolean }) {
   const scale = zoom || fit;
   const pages = usePages();
   return (
-    <div className="workspace">
+    <div
+      className="workspace"
+      data-drawer={drawer}
+      onFocusCapture={(ev) => {
+        if (ev.target.closest(".stage") && innerWidth < 1200) setDrawer("");
+      }}
+    >
       <nav className="bar">
         <b className="brand" title="星汐简历制作器">
           <img className="orbit" alt="" src="./brand/mark.svg" />
@@ -417,9 +446,26 @@ function Studio({ p, initial }: { p: Project; initial: boolean }) {
           </button>
         )}
       </div>
+      <div className="dock">
+        {["模块", "编辑", "样式", "预览"].map((x) => (
+          <button
+            key={x}
+            aria-pressed={preview ? x === "预览" : (drawer || "编辑") === x}
+            onClick={() => {
+              toggle(x === "预览");
+              setDrawer(
+                x === "模块" || x === "样式" ? (drawer === x ? "" : x) : "",
+              );
+            }}
+          >
+            {x}
+          </button>
+        ))}
+      </div>
       <div className="desk">
-        {left && !preview && <Sections p={p} />}
+        {(left || drawer === "模块") && !preview && <Sections p={p} />}
         <div className="center">
+          {!preview && <Tips p={p} />}
           <div className="stage" ref={stage}>
             <div
               className="scale"
@@ -443,7 +489,7 @@ function Studio({ p, initial }: { p: Project; initial: boolean }) {
               : "A4　210 × 297 mm　 · 　" + pages.count + " 页"}
           </footer>
         </div>
-        {right && !preview && <Settings p={p} />}
+        {(right || drawer === "样式") && !preview && <Settings p={p} />}
       </div>
     </div>
   );

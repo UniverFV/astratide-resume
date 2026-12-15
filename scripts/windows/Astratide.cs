@@ -50,7 +50,7 @@ class Astratide {
  }
  static void Main(string[] args){
   Console.OutputEncoding=Encoding.UTF8;
-  Console.WriteLine("星汐简历制作器 · Astratide Resume   v0.9.0-beta.2");
+  Console.WriteLine("星汐简历制作器 · Astratide Resume   v0.9.0-beta.3");
   string root=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"web");
   if(!Directory.Exists(root)||(File.GetAttributes(root)&FileAttributes.ReparsePoint)!=0){Console.WriteLine("请先完整解压 ZIP");Console.ReadLine();return;}
   Index(root,"");if(!files.ContainsKey("/index.html")){Console.WriteLine("Missing index.html");Console.ReadLine();return;}files["/"]=files["/index.html"];

@@ -7,6 +7,24 @@ import {
 import worker from "pdfjs-dist/build/pdf.worker.mjs?url";
 import { limits } from "./limits";
 GlobalWorkerOptions.workerSrc = worker;
+export async function checkWorker() {
+  const w = new Worker(worker, { type: "module" });
+  try {
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(reject, 12000);
+      w.onmessage = () => {
+        clearTimeout(t);
+        resolve(true);
+      };
+      w.onerror = () => {
+        clearTimeout(t);
+        reject();
+      };
+    });
+  } finally {
+    w.terminate();
+  }
+}
 function point(a, m) {
   Util.applyTransform(a, m);
   return a;
