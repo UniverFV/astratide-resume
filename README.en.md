@@ -8,10 +8,10 @@
 |Edition|Best for|How to start|Size|Link|
 |---|---|---|---|---|
 |**Web · Recommended**|Most users|Open in a browser, no installation|—|[Open app](https://univerfv.github.io/astratide-resume/)|
-|Windows x64|Offline use|Extract and double-click Astratide.exe|—|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-windows-x64.zip)|
-|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|—|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-source.zip)|
+|Windows x64|Offline use|Extract and double-click Astratide.exe|5.87 MiB|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-windows-x64.zip)|
+|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|3.70 MiB|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-source.zip)|
 
-[Static web ZIP (—)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/SHA256SUMS.txt)
+[Static web ZIP (2.39 MiB)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/astratide-resume-v0.9.0-beta.3-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0-beta.3/SHA256SUMS.txt)
 <!-- /downloads -->
 
 **Beta.3** · Responsive layouts, guided creation, Resource Manager and per-field formatting. Keep an older backup for downgrades. Previous versions may reject new style properties. Mobile testing used simulated viewports.
