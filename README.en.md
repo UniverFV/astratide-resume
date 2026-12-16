@@ -8,10 +8,10 @@
 |Edition|Best for|How to start|Size|Link|
 |---|---|---|---|---|
 |**Web · Recommended**|Most users|Open in a browser, no installation|—|[Open app](https://univerfv.github.io/astratide-resume/)|
-|Windows x64|Offline use|Extract and double-click Astratide.exe|—|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-windows-x64.zip)|
-|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|—|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-source.zip)|
+|Windows x64|Offline use|Extract and double-click Astratide.exe|8.05 MiB|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-windows-x64.zip)|
+|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|5.92 MiB|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-source.zip)|
 
-[Static web ZIP (ZIP)](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/SHA256SUMS.txt)
+[Static web ZIP (3.62 MiB)](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/SHA256SUMS.txt)
 <!-- /downloads -->
 
 # Astratide Resume
