@@ -18,6 +18,7 @@ export default defineConfig({
           };
           try {
             const path = decodeURIComponent((req.url ?? "/").split("?")[0]);
+            if (path === "/feedback" && req.method === "POST") return next();
             if (/^\/(?:@vite\/client|@vite\/env|@id\/[^/]+)$/.test(path))
               return next();
             const file = resolve(root, "." + path);
@@ -55,7 +56,6 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes("/node_modules/")) {
-            if (/tiptap|prosemirror/.test(id)) return "rich";
             if (/react-dom|scheduler/.test(id)) return "react";
             if (id.includes("/zod/")) return "schema";
           }
@@ -64,6 +64,9 @@ export default defineConfig({
     },
   },
   server: {
+    proxy: {
+      "^/feedback$": { target: "http://127.0.0.1:8789", changeOrigin: true },
+    },
     host: "127.0.0.1",
     port: 5173,
     strictPort: true,

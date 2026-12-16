@@ -1,3 +1,4 @@
+import { Crop } from "../Crop";
 import { watch } from "../Fit";
 import { record } from "../diag";
 import { Help } from "../Help";
@@ -327,6 +328,10 @@ export default function Review({ close }: { close: () => void }) {
         }
         next = await insert(q, !!(only && dest !== "blank"));
       });
+      if (only)
+        alert(
+          "模板样式已提取成功。当前模板不会保留原简历的个人内容，你可以使用它创建新的简历。",
+        );
       open(next);
       close();
     } catch {
@@ -376,6 +381,7 @@ export default function Review({ close }: { close: () => void }) {
         if (!saving && e.dataTransfer.files[0]) read(e.dataTransfer.files[0]);
       }}
     >
+      <Crop />
       <nav className="bar">
         <button
           disabled={saving}
@@ -439,7 +445,8 @@ export default function Review({ close }: { close: () => void }) {
                 秒超时
               </p>
               <p>
-                完整简历保留内容和设计，模板模式仅保存样式，内容模式改用已有模板。
+                完整简历 · 保留内容与设计，继续修改原稿。仅模板 ·
+                只取样式，不导入个人履历。仅内容 · 提取原文，用已有模板重排。
               </p>
               {choose}
             </>
@@ -503,19 +510,28 @@ export default function Review({ close }: { close: () => void }) {
               />
             )}
             {only ? (
-              <select
-                aria-label="模板用途"
-                value={dest}
-                onChange={(e) => G(e.target.value)}
-              >
-                <option value="">仅保存至个人库</option>
-                <option value="blank">同时创建空白简历</option>
-                {files.map((x) => (
-                  <option key={x.doc.id} value={x.doc.id}>
-                    应用到副本 · {x.doc.name}
-                  </option>
-                ))}
-              </select>
+              <>
+                <select
+                  aria-label="模板用途"
+                  value={dest}
+                  onChange={(e) => G(e.target.value)}
+                >
+                  <option value="">仅保存至个人库</option>
+                  <option value="blank">同时创建空白简历</option>
+                  {files.map((x) => (
+                    <option key={x.doc.id} value={x.doc.id}>
+                      应用到副本 · {x.doc.name}
+                    </option>
+                  ))}
+                </select>
+                <small role="status">
+                  {!dest
+                    ? "只保存设计，不导入个人内容。需要保留原文时，请选择完整简历。"
+                    : dest === "blank"
+                      ? "将新建空白简历，需自行填写。原文档内容不会带入。"
+                      : "将设计应用到所选简历的副本，保留这份简历的内容，原简历不变。"}
+                </small>
+              </>
             ) : (
               !full && (
                 <select

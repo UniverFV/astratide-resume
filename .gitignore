@@ -30,3 +30,7 @@ public/pdf-assets/
 !experiments/fixtures/validation/*.pdf
 !experiments/fixtures/validation/*.docx
 /releases/
+
+.wrangler/
+.dev.vars*
+*.sqlite*

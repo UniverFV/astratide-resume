@@ -149,3 +149,16 @@ export async function restoreDesign(f: File) {
     throw Error();
   return personal.parse(x.data);
 }
+
+export async function recent(limit: number) {
+  await ready;
+  return db.transaction("r", db.files, async () => {
+    const total = await db.files.count();
+    const sorted = db.files.orderBy("doc.updated");
+    const rows =
+      (await sorted.count()) === total
+        ? await sorted.reverse().limit(limit).toArray()
+        : await db.files.toArray();
+    return { total, rows };
+  });
+}

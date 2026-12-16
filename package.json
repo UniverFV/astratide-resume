@@ -1,6 +1,6 @@
 {
   "name": "astratide-resume",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "星汐简历制作器 Astratide Resume",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "lint": "prettier --check src tests scripts vite.config.ts",
-    "build": "npm run check && vite build && node scripts/notices.mjs",
+    "build": "npm run check && vite build && node scripts/notices.mjs && node scripts/offline.mjs",
     "unit": "node --test tests/public.test.ts tests/recognition.test.ts",
     "test": "npm run lint && npm run check && npm run unit && npm run build && node scripts/check-dist.mjs"
   },

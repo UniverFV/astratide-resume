@@ -1,9 +1,11 @@
+import { useFile } from "./store";
+import { Offline } from "./Offline";
 import { Health } from "./Health";
 import expected from "./core/expected.json";
 import { signature } from "./core/signature";
 import { record, resources } from "./diag";
 import { Help } from "./Help";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { catalog, create as sample } from "./core/catalog";
 import { project, type Project } from "./core/model";
@@ -115,6 +117,12 @@ async function loadAll(auto = false) {
   }
 }
 export function Resources() {
+  const [intent, signal] = useState(false);
+  useEffect(() => {
+    const wake = () => signal(true);
+    window.addEventListener("import-intent", wake);
+    return () => window.removeEventListener("import-intent", wake);
+  }, []);
   const s = state(),
     ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -125,6 +133,7 @@ export function Resources() {
       connection?: { saveData: boolean; effectiveType: string };
     };
     if (
+      !intent ||
       !s.automatic ||
       innerWidth < 768 ||
       navigator.hardwareConcurrency < 4 ||
@@ -132,12 +141,54 @@ export function Resources() {
       /2g|3g/.test(n.connection?.effectiveType ?? "")
     )
       return;
-    const t = setTimeout(() => void loadAll(true), 3500);
-    return () => clearTimeout(t);
-  }, [s.automatic]);
+    if (!window.requestIdleCallback) return;
+    let handle = 0,
+      stopped = false;
+    function schedule(i: number) {
+      if (stopped || i >= groups.length || document.hidden || !navigator.onLine)
+        return;
+      handle = requestIdleCallback(
+        async () => {
+          if (
+            stopped ||
+            document.hidden ||
+            !state.getState().automatic ||
+            !navigator.onLine
+          )
+            return;
+          if (useFile.getState().p) return;
+
+          await attempt(i);
+          schedule(i + 1);
+        },
+        { timeout: 1500 },
+      );
+    }
+    const start = () => {
+      cancelIdleCallback(handle);
+      schedule(3);
+    };
+    if (document.readyState === "complete") start();
+    window.addEventListener("load", start);
+    window.addEventListener("online", start);
+    document.addEventListener("visibilitychange", start);
+    return () => {
+      stopped = true;
+      cancelIdleCallback(handle);
+      window.removeEventListener("load", start);
+      window.removeEventListener("online", start);
+      document.removeEventListener("visibilitychange", start);
+    };
+  }, [s.automatic, intent]);
   return (
     <>
-      <button className="btn" onClick={() => ref.current?.showModal()}>
+      <button
+        className="btn"
+        onClick={() => {
+          signal(true);
+          ref.current?.showModal();
+        }}
+      >
         资源管理
         {s.values.some((v) => /失败|不支持/.test(v))
           ? " ⚠"
@@ -160,6 +211,7 @@ export function Resources() {
           关闭资源管理
         </button>
         <h2>资源管理</h2>
+        <Offline />
         <Help />
         <label>
           <input

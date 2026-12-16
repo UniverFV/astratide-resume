@@ -488,3 +488,63 @@ html[data-compat="true"] :not(.paper, .paper *) {
 .health {
   margin: 12px 0;
 }
+
+dialog.help:has(.quick) {
+  width: min(94vw, 520px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.quick fieldset {
+  border: 0;
+  padding: 0;
+  margin: 14px 0;
+  min-width: 0;
+}
+.quick summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.quick p,
+.quick small {
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+.quick label small {
+  display: block;
+  padding-left: 22px;
+}
+.quick input[type="file"] {
+  max-width: 100%;
+  display: block;
+}
+.quick img {
+  max-width: 100%;
+  object-fit: contain;
+}
+.quick > .primary,
+.quick > .btn:last-child {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 44px;
+}
+.quick textarea:first-child {
+  font-size: 16px;
+  resize: vertical;
+  scroll-margin: 16px;
+}
+.quick input::file-selector-button {
+  color: #1b2a57;
+  background: #e6f2ff;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+.quick .confirm {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

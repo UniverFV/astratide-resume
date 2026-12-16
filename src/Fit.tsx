@@ -90,7 +90,13 @@ export function Fit({
     </div>
   );
 }
-export function Poster({ id }: { id: string }) {
+export function Poster({
+  id,
+  priority = false,
+}: {
+  id: string;
+  priority?: boolean;
+}) {
   const [failed, F] = useState(false),
     [retry, R] = useState(0);
   useLayoutEffect(() => {
@@ -126,7 +132,24 @@ export function Poster({ id }: { id: string }) {
         </span>
       ) : (
         <img
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
+          sizes="(max-width: 520px) 70vw, (max-width: 1024px) 38vw, 280px"
+          srcSet={
+            retry
+              ? undefined
+              : [320, 480, 560, 794]
+                  .map(
+                    (w) =>
+                      "./previews/" +
+                      id +
+                      (w === 794 ? "" : "-" + w) +
+                      ".webp " +
+                      w +
+                      "w",
+                  )
+                  .join(",")
+          }
           width={794}
           height={1123}
           alt=""

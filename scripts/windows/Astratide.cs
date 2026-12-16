@@ -39,6 +39,7 @@ class Astratide {
     case ".html":mime="text/html; charset=utf-8";break;
     case ".js":case ".mjs":mime="text/javascript";break;
     case ".css":mime="text/css";break;
+    case ".webmanifest":mime="application/manifest+json";break;
     case ".webp":mime="image/webp";break;
     case ".png":mime="image/png";break;
     case ".svg":mime="image/svg+xml";break;

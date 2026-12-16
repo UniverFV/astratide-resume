@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS feedback(
+id INTEGER PRIMARY KEY, ref TEXT UNIQUE NOT NULL, request_key TEXT UNIQUE NOT NULL, digest TEXT NOT NULL,
+created INTEGER NOT NULL, updated INTEGER NOT NULL, version TEXT NOT NULL, build TEXT NOT NULL, topic TEXT NOT NULL,
+notes TEXT NOT NULL, diagnostics TEXT, status TEXT NOT NULL DEFAULT '待处理', priority TEXT NOT NULL DEFAULT 'P2', memo TEXT NOT NULL DEFAULT '', fix TEXT NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS by_created ON feedback(created);
+CREATE TRIGGER IF NOT EXISTS capacity BEFORE INSERT ON feedback WHEN (SELECT count(*) FROM feedback)>=5000 OR (SELECT count(*) FROM feedback WHERE created>unixepoch()-60)>=20 BEGIN SELECT RAISE(ABORT,'capacity');END;

@@ -7,6 +7,8 @@ const showing = create(() => false);
 export function ImportButton({ close }: { close?: () => void }) {
   return (
     <button
+      onPointerEnter={() => window.dispatchEvent(new Event("import-intent"))}
+      onFocus={() => window.dispatchEvent(new Event("import-intent"))}
       className="btn"
       onClick={() => {
         if (manual(3) && !confirm("加载导入工作台？只下载本应用的程序资源。"))

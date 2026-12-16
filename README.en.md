@@ -1,58 +1,92 @@
 ![Astratide Resume](public/brand/banner.svg)
 
 <!-- downloads -->
-## Get Started · v0.9.0 (Stable)
+## Get Started · v1.0.0 (Stable)
 
-[![Open app](https://img.shields.io/badge/Open%20app-315FB0?style=for-the-badge)](https://univerfv.github.io/astratide-resume/) [![Windows x64](https://img.shields.io/badge/Windows%20x64-1B2A57?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-windows-x64.zip) [![Source code](https://img.shields.io/badge/Source%20code-6554AE?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-source.zip)
+[![Open app](https://img.shields.io/badge/Open%20app-315FB0?style=for-the-badge)](https://univerfv.github.io/astratide-resume/) [![Windows x64](https://img.shields.io/badge/Windows%20x64-1B2A57?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-windows-x64.zip) [![Source code](https://img.shields.io/badge/Source%20code-6554AE?style=for-the-badge)](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-source.zip)
 
 |Edition|Best for|How to start|Size|Link|
 |---|---|---|---|---|
 |**Web · Recommended**|Most users|Open in a browser, no installation|—|[Open app](https://univerfv.github.io/astratide-resume/)|
-|Windows x64|Offline use|Extract and double-click Astratide.exe|6.43 MiB|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-windows-x64.zip)|
-|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|4.27 MiB|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-source.zip)|
+|Windows x64|Offline use|Extract and double-click Astratide.exe|—|[Portable ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-windows-x64.zip)|
+|Source code|Developers|Node 26 · `npm ci` → `npm run dev`|—|[Source ZIP](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-source.zip)|
 
-[Static web ZIP (2.95 MiB)](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/astratide-resume-v0.9.0-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v0.9.0/SHA256SUMS.txt)
+[Static web ZIP (ZIP)](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/astratide-resume-v1.0.0-web.zip) · [All releases](https://github.com/UniverFV/astratide-resume/releases) · [SHA-256 checksums](https://github.com/UniverFV/astratide-resume/releases/download/v1.0.0/SHA256SUMS.txt)
 <!-- /downloads -->
 
-**v0.9.0** · Responsive A4 previews, compatibility mode, light and dark themes, and optional local diagnostics. Share reports manually. Mobile testing is limited. Keep earlier backups for downgrades.
+# Astratide Resume
+[简体中文](README.md) · [User guide (Chinese)](GUIDE.md)
 
-# Astratide Resume · 星汐简历制作器
+**Turn a Word document or PDF into an editable resume.** Start with your own file, a guided outline or a blank page. No account is required. Screenshots show a local development build with simulated phone and tablet viewports.
 
-[中文](README.md) · [User guide in Chinese](GUIDE.md) · [Contributing](CONTRIBUTING.md)
+![Desktop, tablet and phone](docs/media/devices.webp)
 
-**Import, rebuild, and personalize your resume.**  No account required.
+## Choose a starting point
+Browse eight built-in designs, from a compact academic CV to a two-column portfolio. Save your layout as a personal template without carrying over your text or photo.
 
-![Home](docs/media/home.png)
+![Template library](docs/media/library.webp)
 
-Start blank, reuse a personal design or customize a fictional example. Choose Classic, Academic, Engineering, Modern Two-Column, Minimal English, Business, Graduate or Creative. Switching designs keeps your content.
+| Import mode | What you get |
+|---|---|
+| Full resume | Content and layout together. Compare the draft with the original before saving. |
+| Style only | A reusable layout without personal content. An empty resume is expected. |
+| Content only | Your experience and qualifications in an existing design. |
 
-![Eight examples](docs/media/templates.png)
+![Review a DOCX import](docs/media/review.webp)
 
-Import a DOCX or text-based PDF. Choose a complete resume, layout only or content only. Compare the editable draft against the original and correct headings, dates, columns and image roles before saving. Legacy DOC, scan OCR and protected files are unsupported. Complex layouts, missing fonts and reading order may require manual checks. ATS behavior varies.
+## Edit and print
+Select a name, date or heading to change its font, size or color. Selected text overrides field, section and document defaults, in that order. Clear an override to inherit again. Move fields between aligned slots, crop your photo and adjust its placement separately. Use automatic A4 pagination or fit to one page. Export a text PDF for free through your browser.
 
-![Review](docs/media/import.png)
+[Phone editor](docs/media/phone.webp) · [Tablet editor](docs/media/tablet.webp) · [Desktop editor](docs/media/studio.webp)
 
-Edit directly on A4, reorder sections, snap fields to rows, crop photos and save reusable designs. Automatic pagination is the default for new resumes. Fit to one page adjusts print scale. Check legibility and use Export PDF to print selectable text on A4 with no margins, headers or footers.
+Choose light, dark or system mode. The document keeps its own palette. Try compatibility mode in Resource Manager if a preview looks clipped.
 
-![Editor](docs/media/editor.png)
-![Pagination](docs/media/pages.png)
+![Theme comparison](docs/media/themes.webp)
 
-## Running locally
+## Offline use and privacy
+For offline use today, extract the Windows x64 ZIP and run Astratide.exe (.NET Framework 4.x, unsigned). The local server uses port 48151. Install the app from the browser menu where supported. Use Resource Manager to prepare offline access before disconnecting. Browsers can evict cached assets.
 
-Extract the entire Windows x64 portable archive and double-click Astratide.exe. It uses Windows .NET Framework 4.x and a browser. Close the console to stop the loopback server at http://127.0.0.1:48151/ . No Node installation is needed for this build.
+Documents and photos are processed locally. Loading application assets requires network access. No automatic resume uploads or analytics. IndexedDB is specific to the browser and origin. Export an unencrypted JSON backup before moving sites or clearing browser data. Older versions may reject newer backups.
 
-For source development use Node 26 and npm 11. Run the following commands and open http://127.0.0.1:5173/ .
+[Help and feedback](docs/media/feedback.webp) supports copying, exporting and sharing. On the v1.0.0 main site, review your report before confirming submission. Diagnostics are optional. Screenshots stay local. Reports are used for troubleshooting and removed by a daily cleanup after 180 days. Administrators can delete them sooner. Omit personal information.
+
+[Quick feedback preview](docs/media/quick-feedback.webp) (local development build, simulated phone viewport). A single sentence is enough. Categories and diagnostics are optional. Screenshots stay on your device.
+
+## Develop locally
+
+Node.js 26 · npm 11
 
 ```sh
 npm ci
 npm run dev
+npm test
+npm run build
 ```
 
-The web version needs connectivity for application assets and lazy modules. No offline cold start is promised for hosted sites. Desktop Chrome and Edge are recommended. Firefox coverage is partial and Safari is untested.
+```mermaid
+flowchart LR
+  DOCX --> Review
+  PDF.js --> Review
+  Review --> Editor[React + TypeScript + Tiptap]
+  Editor <--> IndexedDB
+  Editor --> Print[A4 PDF]
+  Vite --> UI[Tailwind CSS + React]
+  UI --> Editor
+  SW[Service Worker] --> Cache[Static assets]
+  Consent[Confirmed feedback] --> Worker[Independent Worker]
+  Worker --> D1
+  Admin[Authenticated admin] --> Worker
+```
+Serve dist over HTTPS. No Cloudflare account is needed to edit resumes. [Backend test setup](backend/feedback/README.md).
 
-Files are processed locally by default. No analytics, remote fonts or automatic document uploads. IndexedDB belongs to your browser profile and origin. Back up regularly before switching browsers, schemes, hosts or ports, or clearing site data. JSON backups contain unencrypted personal data. Restore copies in the destination.
+## Limits and contributions
+DOCX and text PDFs only. Review complex layouts. Scanned PDF OCR is unavailable. ATS reading order may vary.
 
-Built with React, TypeScript, Vite, Tailwind, Tiptap, dnd-kit, Zustand, Zod, Dexie and PDF.js. Thanks to these projects, Lucide and DOMPurify. See [third-party notices](THIRD_PARTY.md) and [MIT license](LICENSE). Future work targets complex layouts, printing and input methods.
+### Recommended devices and browsers
+
+Use current desktop Chrome or Edge for full editing, imports and PDF export. Desktop Chrome has the broadest automated coverage. Edge and Firefox have limited test coverage. Tablets suit routine editing and phones work best for viewing and small changes. Responsive screenshots use emulated viewports. Safari, mobile devices and other browsers including Chromium variants need further testing. Avoid outdated browsers, missing Web APIs and embedded WeChat or QQ browsers for complex work. Export a JSON backup before switching.
+
+[Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Star the project](https://github.com/UniverFV/astratide-resume) · [MIT](LICENSE) · [Third-party notices](THIRD_PARTY.md)
 
 ## Unofficial fan references
 

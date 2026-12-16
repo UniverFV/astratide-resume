@@ -1,0 +1,1 @@
+ALTER TABLE feedback ADD COLUMN related TEXT REFERENCES feedback(ref) ON DELETE SET NULL;

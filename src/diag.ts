@@ -97,7 +97,7 @@ export function diagnose(p?: Project | null) {
     ua = n.userAgent;
   return {
     app: d.version,
-    build: "0.9.0-release",
+    build: "1.0.0-release",
     mode: (import.meta as ImportMeta & { env?: { DEV: boolean } }).env?.DEV
       ? "开发"
       : location.origin === new URL(d.online).origin

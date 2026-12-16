@@ -111,7 +111,7 @@ export function Downloads() {
                 <p>离线使用，解压后双击 Astratide.exe</p>
               </div>
               <span>
-                <Download /> ZIP · {d.win.size}
+                <Download /> {d.win.size}
               </span>
             </a>
             <a href={d.src.url} rel="noreferrer">
@@ -121,7 +121,7 @@ export function Downloads() {
                 <p>适合二次开发和自行构建</p>
               </div>
               <span>
-                <Download /> ZIP · {d.src.size}
+                <Download /> {d.src.size}
               </span>
             </a>
           </div>

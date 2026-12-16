@@ -88,6 +88,14 @@ export function Health() {
         预览图片 · {imgs}
         <br />
         预览渲染 · {view}
+        {(!("indexedDB" in window) ||
+          typeof Worker === "undefined" ||
+          typeof window.print !== "function") && (
+          <p>
+            部分存储、导入或打印能力不可用。请先备份，再尝试最新版 Chrome 或
+            Microsoft Edge。
+          </p>
+        )}
         <br />
         本地存储 · {resources["本地数据库"]}
         <br />
@@ -190,7 +198,8 @@ export function Monitor() {
   }, [p]);
   return bad ? (
     <div className="warn" role="alert">
-      {bad} <button onClick={repair}>重新布局</button>
+      {bad} 建议使用最新版 Chrome 或 Microsoft Edge。切换浏览器前，请先导出 JSON
+      备份。<button onClick={repair}>重新布局</button>
       <Help />
     </div>
   ) : null;

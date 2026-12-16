@@ -1,50 +1,35 @@
+import { lazy, Suspense } from "react";
+import { UpdateNotice } from "./Offline";
 import { Theme } from "./Theme";
-import { Monitor } from "./Health";
-import { Fit, Poster, watch } from "./Fit";
+import { Fit, Poster } from "./Fit";
 import { record } from "./diag";
 import { Help } from "./Help";
 import { Resources, launchTemplate } from "./Resources";
-import { Wizard, Tips } from "./Guide";
+import { Wizard } from "./Guide";
 import { Downloads, RepoLink } from "./Downloads";
 import downloads from "./downloads.json";
-import { usePages } from "./Pages";
-import { Crop } from "./Crop";
-import {
-  Component,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+const Crop = lazy(() => import("./Crop").then((m) => ({ default: m.Crop })));
+import { Component, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowLeft,
   Download,
   Plus,
   Copy,
   Trash2,
   PenLine,
   Eye,
-  RotateCcw,
-  Redo2,
-  Undo2,
-  PanelLeft,
-  PanelRight,
   HardDrive,
   Upload,
-  Minus,
   ArrowUpRight,
   ChevronRight,
-  Maximize,
 } from "lucide-react";
-import { Sheet, excess, printSheet } from "./Sheet";
-import { Sections } from "./Sections";
-import { Settings } from "./Settings";
-import { Tools } from "./Rich";
-import { useFile, open, dirty, edit, history, save } from "./store";
+
+const Studio = lazy(() => import("./Studio"));
+const Sheet = lazy(() => import("./Sheet").then((x) => ({ default: x.Sheet })));
+
+import { useFile, open } from "./store";
 import {
-  all,
+  recent,
   insert,
   previous,
   backup,
@@ -72,9 +57,11 @@ function run(fn: () => Promise<unknown>) {
 
 function Thumb({ p }: { p: Project }) {
   return (
-    <Fit>
-      <Sheet p={p} />
-    </Fit>
+    <Suspense fallback={<span>正在准备预览…</span>}>
+      <Fit>
+        <Sheet p={p} />
+      </Fit>
+    </Suspense>
   );
 }
 function Library({
@@ -82,13 +69,17 @@ function Library({
 }: {
   enter: (p: Project, preview?: boolean) => void;
 }) {
+  const [limit, more] = useState(8),
+    [total, count] = useState<number>();
   const [files, set] = useState<Project[]>([]),
     [bad, broken] = useState<Project[]>([]),
     [error, report] = useState(false);
   async function load() {
     const ok: Project[] = [],
       invalid: Project[] = [];
-    for (const raw of await all()) {
+    const page = await recent(limit);
+    count(page.total);
+    for (const raw of page.rows) {
       try {
         ok.push(migrate(raw));
       } catch {
@@ -100,7 +91,7 @@ function Library({
   }
   useEffect(() => {
     load().catch(() => (record("read"), report(true)));
-  }, []);
+  }, [limit]);
   return (
     <div className="home">
       <nav>
@@ -147,7 +138,7 @@ function Library({
         <p className="motto">让每一份简历，都拥有属于自己的模样。</p>
         <div className="flex justify-between items-center">
           <h1>
-            我的简历 <small>{files.length}</small>
+            我的简历 <small>{total ?? "…"}</small>
           </h1>
           <div className="ways">
             <Wizard enter={enter} />{" "}
@@ -180,13 +171,16 @@ function Library({
             </button>
           </div>
         ))}
-        {!files.length && (
+        {total === undefined && !error && (
+          <p role="status">正在读取本机简历…</p>
+        )}
+        {total === 0 && (
           <p className="muted">
             选择下方模板开始编辑，或从一张空白 A4 纸开始。
           </p>
         )}
         <div className="grid cards">
-          {files.map((p) => (
+          {files.slice(0, limit).map((p) => (
             <div key={p.doc.id} className="saved">
               <button className="open" onClick={() => enter(p)}>
                 <Thumb p={p} />
@@ -259,8 +253,14 @@ function Library({
                 <button
                   title="导出 PDF"
                   onClick={() => {
-                    enter(p, true);
-                    requestAnimationFrame(() => run(printSheet));
+                    run(async () => {
+                      const [, sheet] = await Promise.all([
+                        import("./Studio"),
+                        import("./Sheet"),
+                      ]);
+                      enter(p, true);
+                      requestAnimationFrame(() => run(sheet.printSheet));
+                    });
                   }}
                 >
                   <Download />
@@ -269,6 +269,11 @@ function Library({
             </div>
           ))}
         </div>
+        {total !== undefined && limit < total && (
+          <button className="btn" onClick={() => more(limit + 8)}>
+            显示更多简历（剩余 {total - limit}）
+          </button>
+        )}
         <h2>从模板快速新建</h2>
         <div className="grid cards">
           {catalog.map((r, i) => (
@@ -280,7 +285,7 @@ function Library({
               }
             >
               <div className="sample">
-                <Poster id={r.template.id} />
+                <Poster id={r.template.id} priority={i === 0 && total === 0} />
               </div>
               <div className="flex items-center">
                 <div className="grow">
@@ -304,203 +309,14 @@ function Library({
         </section>
         <SampleNote />
         <p className="muted text-xs">
+          为获得最佳使用体验，推荐在电脑端使用最新版 Chrome 或 Microsoft Edge
+          浏览器。本应用已适配手机和平板，复杂排版及 PDF 导出建议在电脑端完成。
+        </p>
+        <p className="muted text-xs">
           关于 · Astratide Resume {downloads.version} ·
           从文档到简历，自由编辑，轻松重建。
         </p>
       </main>
-    </div>
-  );
-}
-function Studio({ p, initial }: { p: Project; initial: boolean }) {
-  const { status, past, future } = useFile(),
-    [preview, toggle] = useState(initial),
-    [left, L] = useState(true),
-    [drawer, setDrawer] = useState(""),
-    [right, R] = useState(true),
-    [zoom, Z] = useState(0),
-    [fit, F] = useState(0.9),
-    [over, O] = useState(0);
-  const stage = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const box = stage.current!,
-      paper = box.querySelector<HTMLElement>(".paper")!;
-    const measure = () => {
-      F(Math.max(0.3, Math.min(1, (box.clientWidth - 52) / 794)));
-      O(excess(paper));
-    };
-    measure();
-    return watch([box, paper], measure);
-  }, [p, preview]);
-  useEffect(() => {
-    function key(e: KeyboardEvent) {
-      if (
-        !e.isComposing &&
-        (e.ctrlKey || e.metaKey) &&
-        ["z", "y"].includes(e.key.toLowerCase())
-      ) {
-        e.preventDefault();
-        history(e.shiftKey || e.key.toLowerCase() === "y");
-      }
-    }
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, []);
-  const scale = zoom || fit;
-  const pages = usePages();
-  return (
-    <div
-      className="workspace"
-      data-drawer={drawer}
-      onFocusCapture={(ev) => {
-        if (ev.target.closest(".stage") && innerWidth < 1200) setDrawer("");
-      }}
-    >
-      <nav className="bar">
-        <b className="brand" title="星汐简历制作器">
-          <img className="orbit" alt="" src="./brand/mark.svg" />
-          Astratide Resume
-        </b>
-        <button
-          title="我的简历"
-          onClick={() => {
-            if (dirty()) {
-              if (
-                status.includes("失败") &&
-                confirm("尚未保存。放弃未保存的更改并返回？")
-              )
-                open(null);
-              else if (!status.includes("失败")) alert("正在保存，请稍后返回");
-              return;
-            }
-            open(null);
-          }}
-        >
-          <ArrowLeft />
-        </button>
-        <input
-          className="name"
-          aria-label="简历名称"
-          value={p.doc.name}
-          onChange={(e) => edit((q) => (q.doc.name = e.target.value), "name")}
-        />
-        <small className={status.includes("失败") ? "warn" : ""} role="status">
-          {status}
-        </small>
-        {status.includes("失败") && (
-          <button onClick={save}>
-            <RotateCcw />
-            重试
-          </button>
-        )}
-        <div className="grow" />
-        <button title="撤销" disabled={!past.length} onClick={() => history()}>
-          <Undo2 />
-        </button>
-        <button
-          title="重做"
-          disabled={!future.length}
-          onClick={() => history(true)}
-        >
-          <Redo2 />
-        </button>
-        <button
-          title="下载 JSON 备份"
-          onClick={() => run(async () => backup(p))}
-        >
-          <HardDrive />
-        </button>
-        <button className="btn" onClick={() => toggle(!preview)}>
-          {preview ? (
-            <>
-              <PenLine />
-              编辑
-            </>
-          ) : (
-            <>
-              <Eye />
-              预览
-            </>
-          )}
-        </button>
-        <button className="primary" onClick={() => run(printSheet)}>
-          <Download />
-          导出 PDF
-        </button>
-      </nav>
-      <div className="bar sub">
-        <Help />
-        <Theme />
-        {!preview && (
-          <>
-            <button title="模块面板" onClick={() => L(!left)}>
-              <PanelLeft />
-            </button>
-            <Tools />
-          </>
-        )}
-        <div className="grow" />
-        <button title="缩小" onClick={() => Z(Math.max(0.3, scale - 0.1))}>
-          <Minus />
-        </button>
-        {Math.round(scale * 100)}%
-        <button title="放大" onClick={() => Z(Math.min(2, scale + 0.1))}>
-          <Plus />
-        </button>
-        <button title="适宽" onClick={() => Z(0)}>
-          <Maximize />
-        </button>
-        {!preview && (
-          <button title="样式面板" onClick={() => R(!right)}>
-            <PanelRight />
-          </button>
-        )}
-      </div>
-      <div className="dock">
-        {["模块", "编辑", "样式", "预览"].map((x) => (
-          <button
-            key={x}
-            aria-pressed={preview ? x === "预览" : (drawer || "编辑") === x}
-            onClick={() => {
-              toggle(x === "预览");
-              setDrawer(
-                x === "模块" || x === "样式" ? (drawer === x ? "" : x) : "",
-              );
-            }}
-          >
-            {x}
-          </button>
-        ))}
-      </div>
-      <Monitor />
-      <div className="desk">
-        {(left || drawer === "模块") && !preview && <Sections p={p} />}
-        <div className="center">
-          {!preview && <Tips p={p} />}
-          <div className="stage" ref={stage}>
-            <div
-              className="scale"
-              style={{
-                transform: "scale(" + scale + ")",
-                transformOrigin: "top left",
-                width: "210mm",
-                marginLeft: "max(0px, calc(50% - " + scale * 105 + "mm))",
-                marginBottom: pages.count * 297 * (scale - 1) + "mm",
-              }}
-            >
-              <Sheet p={p} live={!preview} />
-              {over > 0 && <div className="boundary" />}
-            </div>
-          </div>
-          <footer className={over ? "warn" : ""}>
-            {over
-              ? "超出 A4 约 " +
-                over +
-                " mm · 请调整字号、间距或边距，当前无法导出"
-              : "A4　210 × 297 mm　 · 　" + pages.count + " 页"}
-          </footer>
-        </div>
-        {(right || drawer === "样式") && !preview && <Settings p={p} />}
-      </div>
     </div>
   );
 }
@@ -510,7 +326,10 @@ function App() {
   return (
     <ImportHost>
       {p ? (
-        <Studio p={p} initial={preview} />
+        <Suspense fallback={<p role="status">正在加载编辑器…</p>}>
+          <Studio p={p} initial={preview} />
+          <Crop />
+        </Suspense>
       ) : (
         <Library
           enter={(p, v = false) => {
@@ -546,7 +365,7 @@ class Boundary extends Component<{ children: ReactNode }> {
 }
 createRoot(document.getElementById("root")!).render(
   <Boundary>
+    <UpdateNotice />
     <App />
-    <Crop />
   </Boundary>,
 );
